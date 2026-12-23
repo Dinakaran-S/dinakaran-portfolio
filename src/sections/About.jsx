@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 
 const facts = [
-  { label: "Studying", value: "Computer Science Engineering" },
+  { label: "Studying", value: "B.Tech CSE, 2nd year" },
   { label: "College", value: "Amrita Vishwa Vidyapeetham, Chennai" },
   { label: "Interests", value: "Software, Cybersecurity, Research" },
   { label: "Looking for", value: "Internships and collaborations" },
@@ -20,8 +20,8 @@ function About() {
         <h2 className="section-title">More than just writing code.</h2>
 
         <p className="about-text">
-          I'm a Computer Science Engineering student at Amrita Vishwa
-          Vidyapeetham, Chennai, who enjoys turning ideas into working
+          I'm a 2nd year B.Tech Computer Science Engineering student at
+          Amrita Vishwa Vidyapeetham, Chennai, who enjoys turning ideas into working
           software. I've built a train connection tracker, a code security
           platform and an industrial safety dashboard, and I took part in
           five hackathons and tech events in 2026.

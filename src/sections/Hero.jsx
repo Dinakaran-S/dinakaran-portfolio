@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Code2, Download, Sparkles } from "lucide-react";
+import { ArrowUpRight, Code2, Download, FileText, Sparkles } from "lucide-react";
 
 // Put your PDF in the public/ folder, then write its name here,
-// for example "/Dinakaran-Resume.pdf". The button stays hidden while this is "".
+// for example "/Dinakaran-Resume.pdf". The button then downloads it.
+// While this is "", the page says the resume is yet to be uploaded.
 const RESUME = "";
 
 function Hero() {
@@ -32,7 +33,7 @@ function Hero() {
         </h2>
 
         <p className="hero-description">
-          Computer Science Engineering student passionate about software
+          2nd year B.Tech CSE student passionate about software
           development, cybersecurity, and emerging technologies.
         </p>
 
@@ -43,10 +44,14 @@ function Hero() {
           <a href="#contact" className="secondary-button">
             Get in touch
           </a>
-          {RESUME && (
+          {RESUME ? (
             <a href={RESUME} download className="secondary-button resume-button">
               <Download size={18} /> Download resume
             </a>
+          ) : (
+            <span className="resume-pending">
+              <FileText size={18} /> Resume yet to be uploaded
+            </span>
           )}
         </div>
 
