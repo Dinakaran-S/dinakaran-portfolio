@@ -11,7 +11,7 @@ const achievements = [
     detail:
       "Online hackathon (Event 03 of the Bharat Builds Tour). Built a project on AWS around the winter and festive season theme.",
     tags: ["Hackathon", "AWS", "Participant"],
-    image: "winter-hacks.png",
+    image: "winter-hacks.jpg",
   },
   {
     title: "Adobe University Hackathon",
@@ -20,7 +20,7 @@ const achievements = [
     detail:
       "Took part in the Adobe University Hackathon, representing Amrita Vishwa Vidyapeetham, Chennai.",
     tags: ["Hackathon", "Adobe", "Participant"],
-    image: "adobe-hackathon.png",
+    image: "adobe-hackathon.jpg",
   },
   {
     title: "System Siege (24-hour hackathon)",
@@ -29,7 +29,7 @@ const achievements = [
     detail:
       "Competed non-stop for 24 hours as Team FBI Cortex.",
     tags: ["Hackathon", "24 hours", "Participant"],
-    image: "system-siege.png",
+    image: "system-siege.jpg",
   },
   {
     title: "Tantrotsav, Flash 2.0",
@@ -38,7 +38,7 @@ const achievements = [
     detail:
       "Participated in the Flash 2.0 event of Tantrotsav, a national-level tech fest (4th edition).",
     tags: ["Tech fest", "National level", "Participant"],
-    image: "tantrotsav.png",
+    image: "tantrotsav.jpg",
   },
   {
     title: "Hack-A-Ruckus 2.0, Random(Compile) 2.0",
@@ -47,7 +47,7 @@ const achievements = [
     detail:
       "Took part in the online prelims as Team The Trio.",
     tags: ["Hackathon", "Prelims", "Participant"],
-    image: "hack-a-ruckus.png",
+    image: "hack-a-ruckus.jpg",
   },
 ];
 

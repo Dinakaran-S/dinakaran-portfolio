@@ -1,26 +1,26 @@
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 
 // Same palette as brutalism.css
 const COLORS = ["#ffe14d", "#ff8fc7", "#7cc4ff", "#7dffa0", "#ff4d2e"];
 
-// Each shape: what it is, where it sits [x, y, z], its size,
-// which colour from the palette, and how fast it spins.
-// y goes DOWN the page: the further down, the more negative.
+// Each shape: what it is, which side of the screen it floats on,
+// how far down the page it sits (more negative = further down),
+// its size, its colour from the palette, and how fast it spins.
 const shapes = [
-  { type: "box", position: [-5.5, 2.2, -2], scale: 1.1, color: 0, speed: 0.3 },
-  { type: "octa", position: [5.5, 0.5, -3], scale: 1.0, color: 1, speed: 0.4 },
-  { type: "torus", position: [-6, -3.5, -2], scale: 1.0, color: 2, speed: 0.35 },
-  { type: "cone", position: [6, -5.5, -2], scale: 1.0, color: 3, speed: 0.3 },
-  { type: "box", position: [-5, -8, -3], scale: 0.9, color: 4, speed: 0.4 },
-  { type: "ico", position: [5.5, -10.5, -2], scale: 1.0, color: 0, speed: 0.3 },
-  { type: "torus", position: [-6, -13, -3], scale: 1.1, color: 1, speed: 0.35 },
-  { type: "octa", position: [5, -15.5, -2], scale: 1.0, color: 2, speed: 0.4 },
-  { type: "box", position: [-5.5, -18, -2], scale: 1.0, color: 3, speed: 0.3 },
-  { type: "cone", position: [6, -20.5, -3], scale: 1.1, color: 4, speed: 0.35 },
-  { type: "ico", position: [-5, -23, -2], scale: 0.9, color: 0, speed: 0.4 },
-  { type: "box", position: [5.5, -25.5, -3], scale: 1.0, color: 1, speed: 0.3 },
+  { type: "box", side: "left", y: 1.6, scale: 0.55, color: 0, speed: 0.4 },
+  { type: "octa", side: "right", y: -0.5, scale: 0.65, color: 1, speed: 0.5 },
+  { type: "torus", side: "left", y: -2.6, scale: 0.6, color: 2, speed: 0.45 },
+  { type: "cone", side: "right", y: -4.7, scale: 0.55, color: 3, speed: 0.4 },
+  { type: "box", side: "left", y: -6.8, scale: 0.65, color: 4, speed: 0.5 },
+  { type: "ico", side: "right", y: -8.9, scale: 0.6, color: 0, speed: 0.45 },
+  { type: "torus", side: "left", y: -11.0, scale: 0.55, color: 1, speed: 0.4 },
+  { type: "octa", side: "right", y: -13.1, scale: 0.65, color: 2, speed: 0.5 },
+  { type: "box", side: "left", y: -15.2, scale: 0.6, color: 3, speed: 0.45 },
+  { type: "cone", side: "right", y: -17.3, scale: 0.55, color: 4, speed: 0.4 },
+  { type: "ico", side: "left", y: -19.4, scale: 0.65, color: 0, speed: 0.5 },
+  { type: "box", side: "right", y: -21.5, scale: 0.6, color: 1, speed: 0.45 },
 ];
 
 // Builds the 3D shape itself (its "geometry")
@@ -39,8 +39,13 @@ function makeGeometry(type) {
   }
 }
 
-function Shape({ type, position, scale, color, speed }) {
+function Shape({ type, side, y, scale, color, speed }) {
   const ref = useRef();
+  // viewport.width is how wide the screen is in 3D units, so the shapes
+  // stay in the empty side margins and never sit behind your text
+  const { viewport } = useThree();
+  const edge = viewport.width / 2 - 0.6;
+  const x = side === "left" ? -edge : edge;
   // useMemo builds the geometry once instead of on every frame
   const geometry = useMemo(() => makeGeometry(type), [type]);
 
@@ -49,11 +54,11 @@ function Shape({ type, position, scale, color, speed }) {
     ref.current.rotation.x += delta * speed;
     ref.current.rotation.y += delta * speed * 0.7;
     ref.current.position.y =
-      position[1] + Math.sin(state.clock.elapsedTime * speed + position[0]) * 0.3;
+      y + Math.sin(state.clock.elapsedTime * speed * 2 + y) * 0.25;
   });
 
   return (
-    <mesh ref={ref} position={position} scale={scale} geometry={geometry}>
+    <mesh ref={ref} position={[x, y, 0]} scale={scale} geometry={geometry}>
       <meshLambertMaterial color={COLORS[color]} flatShading />
       {/* the black outline that gives the brutalist look:
           it draws only the sharp edges of the same geometry */}
@@ -84,8 +89,8 @@ function Scene() {
       dpr={[1, 1.5]}
       gl={{ antialias: true, powerPreference: "low-power" }}
     >
-      <ambientLight intensity={1.1} />
-      <directionalLight position={[3, 5, 6]} intensity={1.4} />
+      <ambientLight intensity={2.2} />
+      <directionalLight position={[3, 5, 6]} intensity={1.8} />
 
       <ScrollRig>
         {shapes.map((shape, index) => (

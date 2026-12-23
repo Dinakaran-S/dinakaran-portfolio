@@ -4,7 +4,8 @@
    To go back to the old look, remove the import line.
    ===================================================== */
 
-:root {
+/* html:root beats the plain :root in index.css, which loads later */
+html:root {
   --background: #fff6d6;
   --surface: #ffffff;
   --text: #000000;
@@ -466,6 +467,12 @@ button:focus-visible {
   background: var(--yellow);
 }
 /* ---------- 3D background ---------- */
+/* html already paints the cream colour. The body must be see-through,
+   or it covers the canvas that sits behind it. */
+body {
+  background-color: transparent;
+}
+
 .bg-canvas {
   position: fixed;
   inset: 0;
