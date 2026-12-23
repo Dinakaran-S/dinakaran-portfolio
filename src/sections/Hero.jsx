@@ -1,10 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Download, FileText } from "lucide-react";
-
-// Put your PDF in the public/ folder, then write its name here,
-// for example "/Dinakaran-Resume.pdf". The button then downloads it.
-// While this is "", the page says "Resume soon".
-const RESUME = "";
+import { ArrowUpRight, FileText } from "lucide-react";
 
 // Put your photo in the public/ folder, then write its name here,
 // for example "/photo.jpg". A tall (portrait) photo fits best.
@@ -46,15 +41,9 @@ function Hero() {
           <a href="#contact" className="secondary-button">
             Contact
           </a>
-          {RESUME ? (
-            <a href={RESUME} download className="secondary-button resume-button">
-              <Download size={18} /> Resume
-            </a>
-          ) : (
-            <span className="resume-pending">
-              <FileText size={18} /> Resume soon
-            </span>
-          )}
+          <a href="/resume/" className="secondary-button resume-button">
+            <FileText size={18} /> Resume
+          </a>
         </div>
 
         <div className="social-links">

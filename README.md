@@ -15,6 +15,8 @@ React, Vite, Framer Motion and plain CSS.
 - **Animated background:** isometric cubes drawn on a plain canvas, without a 3D library (`src/components/Background.jsx`)
 - **Projects that run inside the page:** "Run here" opens the live app in a pop-up (`src/components/ProjectRunner.jsx`)
 - **Story pages:** how each project was built, made from one template and one data file each (`src/StoryPage.jsx`, `src/stories/`)
+- **Skills with proof:** pick a skill to see the projects that use it (`src/sections/Skills.jsx`)
+- **Resume page:** written in one file, and the browser saves it as a one-page PDF (`src/resume.js`, `src/ResumePage.jsx`)
 - **Daily stats:** a GitHub Action refreshes the LeetCode and GitHub numbers (`.github/workflows/stats.yml`)
 - **Dark and light mode**, and less movement for people who ask for it
 

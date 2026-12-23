@@ -20,6 +20,7 @@ export default defineConfig({
         'projects/pathaka/index.html',
         'projects/neutron-stars/index.html',
         'projects/wwe-universe/index.html',
+        'resume/index.html',
         '404.html',
       ],
     },
