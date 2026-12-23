@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Trophy } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 // Newest first. To show a certificate image, put the file in
 // public/certificates/ and set `image` to its name (or leave it as "").
@@ -57,45 +57,57 @@ function Achievements() {
       <p className="section-label">05 / ACHIEVEMENTS</p>
       <h2 className="section-title">Milestones along the way.</h2>
 
-      <div className="achievement-list">
+      {/* The project-* classes are shared with the Projects section,
+          so both sets of cards look the same */}
+      <div className="project-grid">
         {achievements.map((item, index) => (
-          <motion.div
-            className="achievement-item"
+          <motion.article
+            className="project-card"
             key={item.title}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, delay: index * 0.1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: (index % 3) * 0.1 }}
           >
-            <Trophy size={22} />
+            {item.image && (
+              <img
+                className="project-image certificate-image"
+                src={`/certificates/${item.image}`}
+                alt={`Certificate for ${item.title}`}
+                width="1600"
+                height="1131"
+                loading="lazy"
+              />
+            )}
 
-            <div className="achievement-body">
-              <div className="achievement-head">
-                <h3>{item.title}</h3>
-                <span className="achievement-date">{item.date}</span>
-              </div>
+            <span className="achievement-date">{item.date}</span>
+            <h3>{item.title}</h3>
 
+            <div className="achievement-text">
               <p className="achievement-org">{item.org}</p>
               <p>{item.detail}</p>
+            </div>
 
-              <div className="project-tech">
-                {item.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
+            <div className="project-tech">
+              {item.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
 
-              {item.image && (
+            {item.image && (
+              <div className="project-links">
                 <a
-                  className="achievement-link"
+                  className="project-demo"
                   href={`/certificates/${item.image}`}
                   target="_blank"
                   rel="noreferrer"
+                  aria-label={`View certificate for ${item.title}`}
                 >
-                  View certificate <ArrowUpRight size={14} />
+                  View certificate <ArrowUpRight size={16} />
                 </a>
-              )}
-            </div>
-          </motion.div>
+              </div>
+            )}
+          </motion.article>
         ))}
       </div>
     </section>
