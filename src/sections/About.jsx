@@ -23,8 +23,8 @@ function About() {
           I'm a 2nd year B.Tech Computer Science Engineering student at
           Amrita Vishwa Vidyapeetham, Chennai, who enjoys turning ideas into working
           software. I've built a train connection tracker, a code security
-          platform and an industrial safety dashboard, and I took part in
-          five hackathons and tech events in 2026.
+          platform and an industrial safety dashboard, and I've
+          taken part in five hackathons and tech events.
         </p>
 
         <p className="about-text">

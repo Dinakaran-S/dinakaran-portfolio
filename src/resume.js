@@ -22,7 +22,7 @@ export default {
       link: "https://dinakaran.cv/projects/fog-mode/",
       points: [
         "Warns train passengers when a connection is at risk and suggests which train to take instead.",
-        "Runs on AWS and has 86 backend tests, 18 of them for security.",
+        "Runs on AWS and has 91 backend tests, 18 of them for security.",
       ],
     },
     {
@@ -40,7 +40,7 @@ export default {
       link: "https://dinakaran.cv/projects/sentinel-ai/",
       points: [
         "Industrial safety dashboard where ten agents combine sensor, permit and maintenance data.",
-        "Raised no serious alerts in 250 single-sensor tests, and caught all 100 combined risks (simulated data).",
+        "In simulated tests, a strict rule kept all 250 single-sensor spikes from becoming serious alerts.",
       ],
     },
     {

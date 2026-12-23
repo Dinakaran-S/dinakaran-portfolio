@@ -19,7 +19,7 @@ const projects = [
     featured: true,
     types: ["Web"],
     description:
-      "Protects your train connections. It finds every route between two stations, warns you when a connection is at risk and suggests which train to take instead. The online demo uses simulated trains.",
+      "Protects your train connections. It checks every direct and one-change route, warns you when a connection is at risk and suggests which train to take instead. The online demo uses simulated trains.",
     tech: ["React", "TypeScript", "Python", "AWS"],
     image: "fog-mode.webp",
     video: "fog-mode.mp4",
@@ -32,12 +32,14 @@ const projects = [
     featured: true,
     types: ["Web", "AI", "Security"],
     description:
-      "Application security and website monitoring in one place. It scans repositories for vulnerabilities, watches site health and uses AI to explain the findings.",
+      "Upload a zip of your code and Sentry finds security problems, quoting the exact line for each one. It also watches the health of your website.",
     tech: ["React", "Supabase", "AI", "Security"],
     image: "sentry.webp",
     video: "sentry.mp4",
-    demo: "https://sentry-1-0.vercel.app/",
-    run: true,
+    // Hidden until the guest report is online, because the live site starts at a login.
+    // When https://sentry-1-0.vercel.app/demo opens, remove the // from these two lines:
+    // demo: "https://sentry-1-0.vercel.app/demo",
+    // run: true,
     code: "https://github.com/Dinakaran-S/sentry-1.0",
     story: "sentry",
   },
@@ -68,7 +70,7 @@ const projects = [
     title: "Pāṭhaka",
     types: ["Web", "AI"],
     description:
-      "Read, hear and explore the Mahābhārata and Rāmāyaṇa, with narration, characters, a timeline and a quiz in English, Hindi, Tamil and Telugu.",
+      "Read, hear and explore the Mahābhārata and Rāmāyaṇa, with narration, characters, a timeline and a quiz in four languages. Built by a team of four. I was the backend developer.",
     tech: ["JavaScript", "PWA", "AI"],
     image: "pathaka.webp",
     demo: "https://dinakaran-s.github.io/pathaka/",
@@ -80,7 +82,7 @@ const projects = [
     title: "Neutron Stars & Cosmic Collisions",
     types: ["Web", "Research"],
     description:
-      "University physics project on how neutron stars form and merge, with an interactive gravitational wave simulation based on the GW170817 event, and a quiz.",
+      "University physics project by a team, on how neutron stars form and merge, with an interactive gravitational wave simulation based on the GW170817 event, and a quiz.",
     tech: ["JavaScript", "Physics", "Simulation"],
     image: "neutron-stars.webp",
     demo: "https://dinakaran-s.github.io/obsidian/",

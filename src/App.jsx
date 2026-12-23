@@ -30,8 +30,8 @@ function App() {
         <About />
         <Projects />
         <Skills />
-        <LeetCode />
         <GitHub />
+        <LeetCode />
         <Achievements />
         <Contact />
       </main>

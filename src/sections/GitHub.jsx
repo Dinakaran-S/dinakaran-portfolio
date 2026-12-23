@@ -3,6 +3,12 @@ import { ArrowUpRight } from "lucide-react";
 import ActivityCalendar from "../components/ActivityCalendar";
 import github from "../data/github.json"; // refresh it with: npm run stats
 
+// The repos to show, best first. The daily update fills in their dates.
+const chosen = ["fog-mode", "sentry-1.0", "safety-platform", "pathaka"];
+const repos = chosen
+  .map((name) => github.repos.find((repo) => repo.name === name))
+  .filter(Boolean); // skips a repo that was renamed or made private
+
 function showDate(date) {
   return new Date(date).toLocaleDateString("en-IN", {
     day: "numeric",
@@ -15,14 +21,14 @@ function showDate(date) {
 function GitHub() {
   return (
     <section className="github" id="github">
-      <p className="section-label">05 / GITHUB</p>
+      <p className="section-label">04 / GITHUB</p>
       <h2 className="section-title">What I've been working on.</h2>
 
       <div className="lc-grid">
         <ActivityCalendar days={github.days} unit="commit" />
 
         <ul className="gh-repos">
-          {github.repos.slice(0, 4).map((repo, index) => (
+          {repos.map((repo, index) => (
             <motion.li
               key={repo.name}
               initial={{ opacity: 0, y: 30 }}

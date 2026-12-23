@@ -7,8 +7,8 @@ export default {
   tech: ["Python", "FastAPI", "scikit-learn", "NetworkX"],
   facts: [
     { value: "10", label: "cooperating agents" },
-    { value: "0 of 250", label: "false alarms in the single-sensor test" },
-    { value: "100 of 100", label: "combined risks caught in the test" },
+    { value: "250", label: "simulated sensor spikes, and the safety rule held every time" },
+    { value: "100", label: "simulated combined risks, all raised as high" },
   ],
   problem: [
     "A normal gas alarm says one thing: the level is too high. It fires so often that people stop listening.",

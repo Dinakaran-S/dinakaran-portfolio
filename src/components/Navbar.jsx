@@ -8,8 +8,8 @@ const links = [
   { href: "#about", label: "About" },
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
-  { href: "#leetcode", label: "LeetCode" },
-  { href: "#achievements", label: "Achievements" },
+  { href: "#achievements", label: "Hackathons" },
+  { href: "/resume/", label: "Resume" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -31,6 +31,7 @@ function Navbar() {
       { rootMargin: "-50% 0px -50% 0px" }
     );
     for (const link of links) {
+      if (!link.href.startsWith("#")) continue; // the resume is a page, not a section
       const section = document.querySelector(link.href);
       if (section) observer.observe(section);
     }

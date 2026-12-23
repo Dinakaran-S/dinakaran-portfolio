@@ -2017,3 +2017,22 @@ html[data-theme="dark"] {
   background: #000;
   color: var(--yellow);
 }
+
+/* ---------- Navbar that stays on screen ---------- */
+html {
+  /* A link to a section stops below the navbar, not behind it */
+  scroll-padding-top: 85px;
+}
+
+/* On small or sideways phones the open menu scrolls by itself */
+.nav-links.open {
+  max-height: calc(100dvh - 85px);
+  overflow-y: auto;
+}
+
+/* Space between the search and theme buttons on the story and resume pages */
+@media (min-width: 1281px) {
+  .story-back ~ .quick-button {
+    margin-right: 14px;
+  }
+}

@@ -66,8 +66,8 @@ function Achievements() {
 
   return (
     <section className="achievements" id="achievements">
-      <p className="section-label">06 / ACHIEVEMENTS</p>
-      <h2 className="section-title">Milestones along the way.</h2>
+      <p className="section-label">06 / HACKATHONS</p>
+      <h2 className="section-title">Hackathons and events.</h2>
 
       {/* The project-* classes are shared with the Projects section,
           so both sets of cards look the same */}

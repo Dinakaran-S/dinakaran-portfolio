@@ -10,14 +10,14 @@ export default {
   facts: [
     { value: "1,790", label: "real trains in the timetable" },
     { value: "148", label: "stations" },
-    { value: "86", label: "automated tests" },
+    { value: "91", label: "automated backend tests" },
   ],
   problem: [
     "Your trip needs two trains, and the first one is running late. Will you still catch the second?",
     "Most apps show a delay and leave the maths to you. The delay itself is often old, or missing completely, and nobody tells you how long the platform change really takes.",
   ],
   built: [
-    "You pick a start and a destination. Fog Mode lists every route and watches the safest one.",
+    "You pick a start and a destination. Fog Mode lists every direct and one-change route and watches the safest one.",
     "It labels the connection Safe, At risk or Critical, shows how sure it is, and explains why in one line.",
     "When the connection is at risk, it suggests which train to take instead.",
     "On your own computer it reads live data from Boston's commuter rail. The online demo uses simulated trains instead.",

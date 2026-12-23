@@ -54,7 +54,7 @@ function LeetCode() {
 
   return (
     <section className="leetcode" id="leetcode">
-      <p className="section-label">04 / LEETCODE</p>
+      <p className="section-label">05 / LEETCODE</p>
       <h2 className="section-title">Practice, one problem at a time.</h2>
 
       <div className="lc-grid lc-compact">

@@ -17,7 +17,7 @@ function Hero() {
       >
         <div className="availability">
           <span className="status-dot" />
-          OPEN TO COLLABORATION
+          LOOKING FOR AN INTERNSHIP
         </div>
 
         <p className="hero-intro">HELLO, I'M</p>
@@ -31,7 +31,8 @@ function Hero() {
         </h2>
 
         <p className="hero-description">
-          2nd year B.Tech CSE student in Chennai.
+          2nd year B.Tech CSE student in Chennai. I build web apps, security
+          tools and AI projects.
         </p>
 
         <div className="hero-actions">

@@ -3,13 +3,14 @@ export default {
   tagline: "Security checks for your code and your website, with evidence for every finding.",
   image: "sentry.webp",
   video: "sentry.mp4",
-  demo: "https://sentry-1-0.vercel.app/",
+  // Hidden until the guest report is online. Then remove the // from the next line:
+  // demo: "https://sentry-1-0.vercel.app/demo",
   code: "https://github.com/Dinakaran-S/sentry-1.0",
   tech: ["React", "TypeScript", "Supabase", "PostgreSQL", "AI"],
   facts: [
     { value: "2", label: "tools in one: code scan and site monitor" },
     { value: "9", label: "AI providers to choose from" },
-    { value: "0", label: "findings shown without evidence" },
+    { value: "Every", label: "finding must quote your real code" },
   ],
   problem: [
     "Developers use one tool to scan code, another to watch the website and a third to explain what went wrong. None of them talk to each other.",
