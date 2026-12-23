@@ -14,7 +14,7 @@ html:root {
   --border: #000000;
 
   --yellow: #ffe14d;
-  --pink: #ff8fc7;
+  --violet: #a99cff;
   --blue: #7cc4ff;
   --green: #7dffa0;
 
@@ -55,7 +55,7 @@ body {
 }
 
 .logo span {
-  color: var(--pink);
+  color: var(--violet);
 }
 
 .nav-links a {
@@ -154,7 +154,7 @@ body {
 
 .hero h2 span {
   color: #000;
-  background: var(--pink);
+  background: var(--violet);
   padding: 0 8px;
 }
 
@@ -219,7 +219,7 @@ body {
 }
 
 .fact-card:nth-child(2) {
-  background: var(--pink);
+  background: var(--violet);
 }
 
 .fact-card:nth-child(3) {
@@ -242,7 +242,7 @@ body {
 
 .project-card:nth-child(4n + 1) { background: var(--yellow); }
 .project-card:nth-child(4n + 2) { background: var(--blue); }
-.project-card:nth-child(4n + 3) { background: var(--pink); }
+.project-card:nth-child(4n + 3) { background: var(--violet); }
 .project-card:nth-child(4n + 4) { background: var(--green); }
 
 .project-card:hover {
@@ -317,7 +317,7 @@ body {
 
 /* ---------- Contact ---------- */
 .contact {
-  background: var(--pink);
+  background: var(--violet);
 }
 
 .contact-text {
@@ -694,7 +694,7 @@ html[data-theme="dark"] {
 
   a,
   button {
-    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32' viewBox='0 0 28 32'%3E%3Cpath d='M3 3v23l6-5 4 9 5-2-4-9h8z' fill='%23ff8fc7' stroke='%23000' stroke-width='2.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 3 3, pointer;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32' viewBox='0 0 28 32'%3E%3Cpath d='M3 3v23l6-5 4 9 5-2-4-9h8z' fill='%23a99cff' stroke='%23000' stroke-width='2.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 3 3, pointer;
   }
 }
 
@@ -907,7 +907,7 @@ html[data-theme="dark"] {
 
 .runner-bar a:hover,
 .runner-bar button:hover {
-  background: var(--pink);
+  background: var(--violet);
 }
 
 .runner-screen {
@@ -1038,7 +1038,7 @@ html[data-theme="dark"] {
 .lc-languages {
   display: flex;
   flex-direction: column;
-  background: var(--pink);
+  background: var(--violet);
 }
 
 .lc-languages ul {
@@ -1195,7 +1195,7 @@ html[data-theme="dark"] {
 
 .gh-repos a:hover,
 .gh-repos a:focus-visible {
-  background: var(--pink);
+  background: var(--violet);
 }
 
 @media (max-width: 1000px) {
@@ -1345,7 +1345,7 @@ html[data-theme="dark"] {
   box-shadow: var(--shadow-small);
 }
 
-.story-facts div:nth-child(2) { background: var(--pink); }
+.story-facts div:nth-child(2) { background: var(--violet); }
 .story-facts div:nth-child(3) { background: var(--blue); }
 
 .story-facts dt {
