@@ -1,10 +1,15 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Code2, Download, FileText, Sparkles } from "lucide-react";
+import { ArrowUpRight, Download, FileText } from "lucide-react";
 
 // Put your PDF in the public/ folder, then write its name here,
 // for example "/Dinakaran-Resume.pdf". The button then downloads it.
 // While this is "", the page says "Resume soon".
 const RESUME = "";
+
+// Put your photo in the public/ folder, then write its name here,
+// for example "/photo.jpg". A tall (portrait) photo fits best.
+// While this is "", the frame says "Person unavailable".
+const PHOTO = "";
 
 function Hero() {
   return (
@@ -72,20 +77,13 @@ function Hero() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.2 }}
       >
-        <div className="visual-circle circle-one" />
-        <div className="visual-circle circle-two" />
-
-        <div className="visual-card">
-          <Sparkles size={25} />
-          <h3>Think.</h3>
-          <h3>Build.</h3>
-          <h3>Innovate.</h3>
-          <Code2 size={25} />
+        <div className="photo-frame">
+          {PHOTO ? (
+            <img src={PHOTO} alt="Dinakaran" />
+          ) : (
+            <p>Person unavailable</p>
+          )}
         </div>
-
-        <div className="floating-tag tag-one">Software</div>
-        <div className="floating-tag tag-two">Research</div>
-        <div className="floating-tag tag-three">Cybersecurity</div>
       </motion.div>
     </section>
   );

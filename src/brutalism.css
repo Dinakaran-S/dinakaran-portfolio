@@ -179,61 +179,6 @@ body {
   background: var(--yellow);
 }
 
-.visual-circle {
-  border: var(--line);
-  border-radius: 0;
-}
-
-.circle-one {
-  background: var(--blue);
-  transform: rotate(8deg);
-}
-
-.circle-two {
-  background: var(--yellow);
-  border-color: #000;
-  transform: rotate(-6deg);
-}
-
-.visual-card {
-  background: #fff;
-  border: 4px solid #000;
-  border-radius: 0;
-  box-shadow: 8px 8px 0 #000;
-}
-
-.visual-card > svg,
-.visual-card h3:nth-of-type(2) {
-  color: var(--accent);
-}
-
-.visual-card h3 {
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.visual-card p {
-  color: #000;
-  font-weight: 700;
-}
-
-.floating-tag {
-  border: var(--line);
-  border-radius: 0;
-  box-shadow: var(--shadow-small);
-  font-weight: 800;
-  text-transform: uppercase;
-  background: var(--pink);
-}
-
-.tag-two {
-  background: var(--green);
-}
-
-.tag-three {
-  background: var(--yellow);
-}
-
 /* ---------- Shared section styles ---------- */
 .about,
 .projects,
@@ -670,8 +615,6 @@ body {
 
 /* These blocks keep bright backgrounds in both themes, so their text stays black */
 .navbar,
-.visual-card,
-.floating-tag,
 .fact-card,
 .project-card,
 .skill-group,
@@ -715,10 +658,6 @@ html[data-theme="dark"] {
 [data-theme="dark"] .section-label {
   background: var(--yellow);
   color: #000;
-}
-
-[data-theme="dark"] .visual-card {
-  box-shadow: 8px 8px 0 var(--text);
 }
 
 [data-theme="dark"] .project-card:hover {
@@ -778,10 +717,6 @@ html[data-theme="dark"] {
   flex-wrap: wrap;
 }
 
-.floating-tag {
-  z-index: 3;
-}
-
 @media (max-width: 800px) {
   .hero {
     padding: 60px 5%;
@@ -830,45 +765,6 @@ html[data-theme="dark"] {
   .hero-visual {
     height: 320px;
     max-width: 330px;
-  }
-
-  .circle-one {
-    width: 235px;
-    height: 265px;
-  }
-
-  .circle-two {
-    width: 205px;
-    height: 235px;
-  }
-
-  .visual-card {
-    width: 185px;
-    padding: 20px;
-  }
-
-  .visual-card h3 {
-    font-size: 23px;
-  }
-
-  .floating-tag {
-    padding: 8px 11px;
-    font-size: 11px;
-  }
-
-  .tag-one {
-    top: 18px;
-    right: 0;
-  }
-
-  .tag-two {
-    bottom: 0;
-    left: 0;
-  }
-
-  .tag-three {
-    bottom: 0;
-    right: 0;
   }
 
   .project-card,
@@ -1590,7 +1486,35 @@ html[data-theme="dark"] {
   }
 }
 
-/* Space above the code icon on the hero card */
-.visual-card h3 + svg {
-  margin-top: 24px;
+/* ---------- Photo in the hero ---------- */
+.photo-frame {
+  display: grid;
+  place-items: center;
+  width: min(320px, 100%);
+  height: 100%;
+  max-height: 400px;
+  overflow: hidden;
+  background: var(--blue);
+  color: #000;
+  border: 4px solid #000;
+  box-shadow: 10px 10px 0 #000;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-frame p {
+  padding: 20px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+[data-theme="dark"] .photo-frame {
+  box-shadow: 10px 10px 0 var(--text);
 }
