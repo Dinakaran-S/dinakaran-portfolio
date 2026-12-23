@@ -527,3 +527,210 @@ body {
   font-weight: 800;
   margin-bottom: 8px;
 }
+
+/* ---------- About: four fact cards ---------- */
+.about-text + .about-text {
+  margin-top: 16px;
+}
+
+.about-facts {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.fact-card:nth-child(4) {
+  background: var(--green);
+}
+
+@media (max-width: 1000px) {
+  .about-facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .about-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Resume button ---------- */
+.resume-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--yellow);
+}
+
+/* ---------- Project filters ---------- */
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 35px;
+}
+
+.project-filters button {
+  padding: 10px 16px;
+  background: #fff;
+  color: #000;
+  border: var(--line);
+  box-shadow: var(--shadow-small);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.project-filters button:hover {
+  background: var(--yellow);
+}
+
+/* The active filter looks pressed in */
+.project-filters button[aria-pressed="true"] {
+  background: var(--accent);
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+/* ---------- Menu button on tablets too ---------- */
+/* Six links and two buttons need about 1150px, so switch to the menu below that */
+@media (max-width: 1150px) {
+  .menu-button {
+    display: inline-flex;
+  }
+
+  .nav-button {
+    display: none;
+  }
+
+  .navbar {
+    gap: 14px;
+  }
+
+  .navbar .logo {
+    margin-right: auto;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 85px;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    background: var(--yellow);
+    border-bottom: 4px solid #000;
+  }
+
+  .nav-links.open a {
+    border: 0;
+    border-top: 3px solid #000;
+    box-shadow: none;
+    transform: none;
+    padding: 16px 5%;
+    font-size: 16px;
+  }
+}
+
+/* ---------- Dark mode ---------- */
+.theme-button {
+  display: inline-flex;
+  padding: 10px;
+  background: #fff;
+  color: #000;
+  border: var(--line);
+  box-shadow: var(--shadow-small);
+}
+
+.theme-button:hover {
+  background: var(--blue);
+}
+
+/* These blocks keep bright backgrounds in both themes, so their text stays black */
+.navbar,
+.visual-card,
+.floating-tag,
+.fact-card,
+.project-card,
+.skill-group,
+.contact {
+  color: #000;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #17161c;
+  --text: #fff6d6;
+  --muted: #fff6d6;
+  --shadow: 6px 6px 0 #fff6d6;
+  --shadow-small: 4px 4px 0 #fff6d6;
+}
+
+[data-theme="dark"] body {
+  background-image:
+    linear-gradient(rgba(255, 246, 214, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 246, 214, 0.06) 1px, transparent 1px);
+}
+
+/* Text that sits directly on the page */
+[data-theme="dark"] :is(.hero-intro, .hero-description, .social-links, .about-text, .research-body p) {
+  color: var(--text);
+}
+
+/* Lines that sit directly on the page */
+[data-theme="dark"] :is(.hero-description, .social-links a, .research-item, .about, .projects, .research, .skills, .achievements, .contact, .footer) {
+  border-color: var(--text);
+}
+
+[data-theme="dark"] .social-links a:hover {
+  color: #000;
+}
+
+[data-theme="dark"] .hero h1 {
+  text-shadow: 5px 5px 0 #5b4bff;
+}
+
+[data-theme="dark"] .section-label {
+  background: var(--yellow);
+  color: #000;
+}
+
+[data-theme="dark"] .visual-card {
+  box-shadow: 8px 8px 0 var(--text);
+}
+
+[data-theme="dark"] .project-card:hover {
+  box-shadow: 10px 10px 0 var(--text);
+}
+
+/* Shadows inside bright blocks stay black */
+[data-theme="dark"] :is(.navbar, .project-card, .contact) :is(a, button) {
+  box-shadow: 4px 4px 0 #000;
+}
+
+[data-theme="dark"] :is(.navbar .logo, .nav-links a) {
+  box-shadow: none;
+}
+
+[data-theme="dark"] :is(a, button):focus-visible {
+  outline-color: var(--accent);
+}
+
+/* ---------- Custom cursor ---------- */
+/* Only for a real mouse. Touch screens have no cursor. */
+@media (pointer: fine) {
+  html {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32' viewBox='0 0 28 32'%3E%3Cpath d='M3 3v23l6-5 4 9 5-2-4-9h8z' fill='%23ffe14d' stroke='%23000' stroke-width='2.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 3 3, auto;
+  }
+
+  a,
+  button {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32' viewBox='0 0 28 32'%3E%3Cpath d='M3 3v23l6-5 4 9 5-2-4-9h8z' fill='%23ff8fc7' stroke='%23000' stroke-width='2.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 3 3, pointer;
+  }
+}

@@ -1,12 +1,15 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 // image: a file in public/projects/ (leave it out if there is no screenshot)
 // demo:  the live site (leave it out if there is none)
-// code:  the GitHub repo
+// code:  the GitHub repo (leave it out if the repo is private)
+// types: which filter buttons show this project
 const projects = [
   {
     title: "Fog Mode",
+    types: ["Web"],
     description:
       "Protects your train connections. It finds every route between two stations, warns you when a connection is at risk and suggests which train to take instead.",
     tech: ["React", "TypeScript", "Python", "AWS"],
@@ -16,6 +19,7 @@ const projects = [
   },
   {
     title: "Sentry",
+    types: ["Web", "AI", "Security"],
     description:
       "Application security and website monitoring in one place. It scans repositories for vulnerabilities, watches site health and uses AI to explain the findings.",
     tech: ["React", "Supabase", "AI", "Security"],
@@ -25,6 +29,7 @@ const projects = [
   },
   {
     title: "Pāṭhaka",
+    types: ["Web", "AI"],
     description:
       "Read, hear and explore the Mahābhārata and Rāmāyaṇa, with narration, characters, a timeline and a quiz in English, Hindi, Tamil and Telugu.",
     tech: ["JavaScript", "PWA", "AI"],
@@ -34,6 +39,7 @@ const projects = [
   },
   {
     title: "Neutron Stars & Cosmic Collisions",
+    types: ["Web", "Research"],
     description:
       "University physics project on how neutron stars form and merge, with an interactive gravitational wave simulation based on the GW170817 event, and a quiz.",
     tech: ["JavaScript", "Physics", "Simulation"],
@@ -43,6 +49,7 @@ const projects = [
   },
   {
     title: "WWE Universe",
+    types: ["Web"],
     description:
       "Fan site for exploring WWE superstars, comparing them side by side, and browsing events and championships.",
     tech: ["HTML", "CSS", "JavaScript"],
@@ -52,28 +59,50 @@ const projects = [
   },
   {
     title: "SENTINEL AI",
+    types: ["AI"],
     description:
       "Industrial safety platform. Ten cooperating agents combine sensor, permit and maintenance data to spot dangerous situations before they become incidents.",
     tech: ["Python", "FastAPI", "Machine Learning"],
+    image: "sentinel-ai.jpg",
     code: "https://github.com/Dinakaran-S/safety-platform",
   },
   {
     title: "PQC Hospital Mitigation Planning",
+    types: ["Security", "Research"],
     description:
       "Planning for post-quantum cryptography migration in hospital systems.",
     tech: ["Cryptography", "Research"],
-    code: "https://github.com/Dinakaran-S/pqc-hospital-mitigation-planning",
   },
 ];
 
+const filters = ["All", "Web", "AI", "Security", "Research"];
+
 function Projects() {
+  const [filter, setFilter] = useState("All");
+
+  const visible = projects.filter(
+    (project) => filter === "All" || project.types.includes(filter)
+  );
+
   return (
     <section className="projects" id="projects">
       <p className="section-label">02 / PROJECTS</p>
       <h2 className="section-title">Things I've been building.</h2>
 
+      <div className="project-filters" role="group" aria-label="Filter projects">
+        {filters.map((name) => (
+          <button
+            key={name}
+            onClick={() => setFilter(name)}
+            aria-pressed={filter === name}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+
       <div className="project-grid">
-        {projects.map((project, index) => (
+        {visible.map((project, index) => (
           <motion.article
             className="project-card"
             key={project.title}
@@ -114,14 +143,16 @@ function Projects() {
                   Live demo <ArrowUpRight size={16} />
                 </a>
               )}
-              <a
-                href={project.code}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`Code for ${project.title}`}
-              >
-                Code <ArrowUpRight size={16} />
-              </a>
+              {project.code && (
+                <a
+                  href={project.code}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Code for ${project.title}`}
+                >
+                  Code <ArrowUpRight size={16} />
+                </a>
+              )}
             </div>
           </motion.article>
         ))}

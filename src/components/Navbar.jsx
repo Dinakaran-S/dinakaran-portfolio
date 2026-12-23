@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { href: "#about", label: "About" },
@@ -34,6 +35,8 @@ function Navbar() {
       <a href="#contact" className="nav-button">
         Let's talk <ArrowUpRight size={16} />
       </a>
+
+      <ThemeToggle />
 
       <button
         className="menu-button"
