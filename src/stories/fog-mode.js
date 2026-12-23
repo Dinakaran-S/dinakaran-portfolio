@@ -1,6 +1,7 @@
 export default {
   title: "Fog Mode",
   tagline: "Will I make my next train? An answer you can trust, even when the data is patchy.",
+  credit: "The online demo uses simulated trains. Real Boston trains need the version you run yourself.",
   image: "fog-mode.webp",
   demo: "https://a4uvx1glb0.execute-api.ap-south-1.amazonaws.com/",
   code: "https://github.com/Dinakaran-S/fog-mode",
@@ -18,7 +19,7 @@ export default {
     "You pick a start and a destination. Fog Mode lists every route and watches the safest one.",
     "It labels the connection Safe, At risk or Critical, shows how sure it is, and explains why in one line.",
     "When the connection is at risk, it suggests which train to take instead.",
-    "It runs on live data from Boston's commuter rail, and has a demo mode where you can delay trains yourself.",
+    "On your own computer it reads live data from Boston's commuter rail. The online demo uses simulated trains instead.",
   ],
   diagram: [
     { title: "Train data", text: "Timetable and live predictions" },

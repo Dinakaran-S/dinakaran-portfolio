@@ -15,7 +15,7 @@ function showDate(date) {
 function GitHub() {
   return (
     <section className="github" id="github">
-      <p className="section-label">06 / GITHUB</p>
+      <p className="section-label">05 / GITHUB</p>
       <h2 className="section-title">What I've been working on.</h2>
 
       <div className="lc-grid">

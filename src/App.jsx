@@ -6,7 +6,6 @@ import Footer from "./components/Footer";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
 import Projects from "./sections/Projects";
-import Research from "./sections/Research";
 import Skills from "./sections/Skills";
 import LeetCode from "./sections/LeetCode";
 import GitHub from "./sections/GitHub";
@@ -30,7 +29,6 @@ function App() {
         <Hero />
         <About />
         <Projects />
-        <Research />
         <Skills />
         <LeetCode />
         <GitHub />

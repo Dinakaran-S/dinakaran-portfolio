@@ -13,7 +13,7 @@ function Contact() {
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.8 }}
       >
-        <p className="section-label">08 / CONTACT</p>
+        <p className="section-label">07 / CONTACT</p>
         <h2 className="section-title">Let's create something meaningful.</h2>
 
         <p className="contact-text">

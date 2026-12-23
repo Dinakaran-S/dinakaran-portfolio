@@ -6,7 +6,6 @@ import ThemeToggle from "./ThemeToggle";
 const links = [
   { href: "#about", label: "About" },
   { href: "#projects", label: "Projects" },
-  { href: "#research", label: "Research" },
   { href: "#skills", label: "Skills" },
   { href: "#leetcode", label: "LeetCode" },
   { href: "#achievements", label: "Achievements" },

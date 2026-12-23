@@ -22,7 +22,7 @@ const skillGroups = [
 function Skills() {
   return (
     <section className="skills" id="skills">
-      <p className="section-label">04 / SKILLS</p>
+      <p className="section-label">03 / SKILLS</p>
       <h2 className="section-title">Tools I work with.</h2>
 
       <div className="skills-grid">

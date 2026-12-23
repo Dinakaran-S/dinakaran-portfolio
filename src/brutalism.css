@@ -182,7 +182,6 @@ body {
 /* ---------- Shared section styles ---------- */
 .about,
 .projects,
-.research,
 .skills,
 .achievements,
 .contact,
@@ -251,11 +250,6 @@ body {
   box-shadow: 10px 10px 0 #000;
 }
 
-.project-top h3 {
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
 .project-card p {
   color: #000;
   font-weight: 500;
@@ -267,31 +261,6 @@ body {
   border: 2px solid #000;
   border-radius: 0;
   font-weight: 700;
-}
-
-/* ---------- Research ---------- */
-.research-item {
-  border-bottom: var(--line);
-}
-
-.research-year {
-  align-self: start;
-  background: var(--accent);
-  color: #000;
-  border: var(--line);
-  padding: 6px 10px;
-  text-align: center;
-  font-weight: 800;
-}
-
-.research-body h3 {
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.research-body p {
-  color: #000;
-  font-weight: 500;
 }
 
 /* ---------- Skills ---------- */
@@ -646,14 +615,16 @@ html[data-theme="dark"] {
 }
 
 /* Text that sits directly on the page */
-[data-theme="dark"] :is(.hero-intro, .hero-description, .social-links, .about-text, .research-body p) {
+[data-theme="dark"] :is(.hero-intro, .hero-description, .social-links, .about-text) {
   color: var(--text);
 }
 
+
 /* Lines that sit directly on the page */
-[data-theme="dark"] :is(.hero-description, .social-links a, .research-item, .about, .projects, .research, .skills, .achievements, .contact, .footer) {
+[data-theme="dark"] :is(.hero-description, .social-links a, .about, .projects, .skills, .achievements, .contact, .footer) {
   border-color: var(--text);
 }
+
 
 [data-theme="dark"] .social-links a:hover {
   color: #000;
@@ -705,7 +676,6 @@ html[data-theme="dark"] {
   .hero,
   .about,
   .projects,
-  .research,
   .skills,
   .achievements,
   .contact,
@@ -1002,8 +972,7 @@ html[data-theme="dark"] {
   font-weight: 700;
 }
 
-.lc-ring strong,
-.lc-languages strong {
+.lc-ring strong {
   font-family: "Space Grotesk", sans-serif;
   font-size: 52px;
   line-height: 1;
@@ -1029,37 +998,6 @@ html[data-theme="dark"] {
 
 .lc-fill {
   height: 100%;
-}
-
-.lc-topics {
-  background: var(--blue);
-}
-
-.lc-languages {
-  display: flex;
-  flex-direction: column;
-  background: var(--violet);
-}
-
-.lc-languages ul {
-  flex: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.lc-languages li {
-  flex: 1 1 90px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  padding: 16px;
-  background: #fff;
-  border: var(--line);
-  font-weight: 700;
 }
 
 [data-theme="dark"] .lc-card a {
@@ -1571,4 +1509,189 @@ html[data-theme="dark"] {
   font-size: clamp(28px, 5vw, 48px);
   line-height: 1.1;
   text-transform: uppercase;
+}
+
+/* ---------- Projects: three large ones, then smaller ones ---------- */
+.project-list {
+  display: grid;
+  gap: 28px;
+  margin-top: 45px;
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  min-width: 0;
+}
+
+.project-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 36px;
+  padding: 30px;
+}
+
+.project-featured h3 {
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.project-featured p {
+  flex: none;
+  font-size: 18px;
+}
+
+.project-more {
+  margin-top: 60px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.project-list-small {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.project-more + .project-list-small {
+  margin-top: 24px;
+}
+
+.project-small {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* A card without a screenshot uses the full width */
+.project-small .project-body:first-child {
+  grid-column: 1 / -1;
+}
+
+.project-small p {
+  font-size: 15px;
+}
+
+.project-small .project-links {
+  margin-top: auto;
+}
+
+.project-small .project-links :is(a, button) {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+  .project-list-small {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .project-featured {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .project-featured h3 {
+    font-size: 26px;
+  }
+
+  .project-featured p {
+    font-size: 16px;
+  }
+}
+
+/* ---------- LeetCode: one row on desktop ---------- */
+.lc-compact {
+  grid-template-columns: 300px minmax(0, 1fr);
+}
+
+.lc-compact > * {
+  grid-column: auto;
+}
+
+.lc-compact .lc-solved {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 24px;
+}
+
+.lc-compact .lc-ring {
+  max-width: 180px;
+}
+
+.lc-compact .project-links {
+  margin-top: 24px;
+}
+
+@media (max-width: 1000px) {
+  .lc-compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lc-compact .lc-solved {
+    grid-template-columns: 130px minmax(0, 1fr);
+  }
+
+  .lc-compact .lc-ring strong {
+    font-size: 36px;
+  }
+}
+
+/* ---------- Achievements ---------- */
+.show-all {
+  margin-top: 30px;
+  cursor: inherit;
+}
+
+/* ---------- A shorter page on phones ---------- */
+@media (max-width: 500px) {
+  main > section:not(.hero) {
+    padding-block: 56px;
+  }
+
+  .project-featured .project-links :is(a, button) {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .project-small {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-small .project-image,
+  .project-card .project-tech {
+    display: none;
+  }
+
+  .about-facts,
+  .gh-repos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .fact-card,
+  .gh-repos a {
+    padding: 14px;
+  }
+
+  .calendar-numbers {
+    gap: 4px 18px;
+  }
+
+  .calendar-numbers strong {
+    font-size: 30px;
+  }
+
+  .hero-visual {
+    height: 260px;
+  }
 }

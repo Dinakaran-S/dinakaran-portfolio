@@ -1,16 +1,50 @@
-# React + Vite
+# dinakaran.cv
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+My portfolio: projects, skills, LeetCode and GitHub activity, and certificates.
 
-Currently, two official plugins are available:
+**[Open the site](https://dinakaran.cv/)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Preview of dinakaran.cv](https://dinakaran.cv/og-image.png)
 
-## React Compiler
+## Built with
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React, Vite, Framer Motion and plain CSS.
 
-## Expanding the Oxlint configuration
+## Things worth a look
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- **Animated background:** isometric cubes drawn on a plain canvas, without a 3D library (`src/components/Background.jsx`)
+- **Projects that run inside the page:** "Run here" opens the live app in a pop-up (`src/components/ProjectRunner.jsx`)
+- **Story pages:** how each project was built, made from one template and one data file each (`src/StoryPage.jsx`, `src/stories/`)
+- **Daily stats:** a GitHub Action refreshes the LeetCode and GitHub numbers (`.github/workflows/stats.yml`)
+- **Dark and light mode**, and less movement for people who ask for it
+
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org/).
+
+```
+git clone https://github.com/Dinakaran-S/dinakaran-portfolio.git
+cd dinakaran-portfolio
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the site while you work on it |
+| `npm run build` | Makes the finished site in `dist/` |
+| `npm run lint` | Checks the code for mistakes |
+| `npm run stats` | Refreshes the LeetCode and GitHub numbers |
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `src/sections/` | The parts of the home page |
+| `src/components/` | Pieces used in more than one place |
+| `src/stories/` | The text of each project story |
+| `src/data/` | Saved LeetCode and GitHub numbers |
+| `src/brutalism.css` | The theme |
+| `public/` | Images, fonts and icons |

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
@@ -57,18 +58,23 @@ const achievements = [
   },
 ];
 
+const SHORT_LIST = 3; // how many show before you press the button
+
 function Achievements() {
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? achievements : achievements.slice(0, SHORT_LIST);
+
   return (
     <section className="achievements" id="achievements">
-      <p className="section-label">07 / ACHIEVEMENTS</p>
+      <p className="section-label">06 / ACHIEVEMENTS</p>
       <h2 className="section-title">Milestones along the way.</h2>
 
       {/* The project-* classes are shared with the Projects section,
           so both sets of cards look the same */}
       <div className="project-grid">
-        {achievements.map((item, index) => (
+        {visible.map((item, index) => (
           <motion.article
-            className="project-card"
+            className="project-card achievement-card"
             key={item.title}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -116,6 +122,16 @@ function Achievements() {
           </motion.article>
         ))}
       </div>
+
+      {achievements.length > SHORT_LIST && (
+        <button
+          className="secondary-button show-all"
+          onClick={() => setShowAll(!showAll)}
+          aria-expanded={showAll}
+        >
+          {showAll ? "Show fewer" : `Show all ${achievements.length}`}
+        </button>
+      )}
     </section>
   );
 }

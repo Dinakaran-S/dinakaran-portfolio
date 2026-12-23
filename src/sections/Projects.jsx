@@ -9,13 +9,15 @@ import { track } from "../track";
 // run:   true if the demo can run inside this page. Some sites block this.
 // code:  the GitHub repo (leave it out if the repo is private)
 // story: the name of its page in projects/ (leave it out if there is none)
+// featured: true shows it large at the top. Use it for your best few.
 // types: which filter buttons show this project
 const projects = [
   {
     title: "Fog Mode",
+    featured: true,
     types: ["Web"],
     description:
-      "Protects your train connections. It finds every route between two stations, warns you when a connection is at risk and suggests which train to take instead.",
+      "Protects your train connections. It finds every route between two stations, warns you when a connection is at risk and suggests which train to take instead. The online demo uses simulated trains.",
     tech: ["React", "TypeScript", "Python", "AWS"],
     image: "fog-mode.webp",
     demo: "https://a4uvx1glb0.execute-api.ap-south-1.amazonaws.com/",
@@ -24,6 +26,7 @@ const projects = [
   },
   {
     title: "Sentry",
+    featured: true,
     types: ["Web", "AI", "Security"],
     description:
       "Application security and website monitoring in one place. It scans repositories for vulnerabilities, watches site health and uses AI to explain the findings.",
@@ -33,6 +36,17 @@ const projects = [
     run: true,
     code: "https://github.com/Dinakaran-S/sentry-1.0",
     story: "sentry",
+  },
+  {
+    title: "SENTINEL AI",
+    featured: true,
+    types: ["AI"],
+    description:
+      "Industrial safety platform. Ten cooperating agents combine sensor, permit and maintenance data to spot dangerous situations before they become incidents.",
+    tech: ["Python", "FastAPI", "Machine Learning"],
+    image: "sentinel-ai.webp",
+    code: "https://github.com/Dinakaran-S/safety-platform",
+    story: "sentinel-ai",
   },
   {
     title: "Pāṭhaka",
@@ -71,25 +85,95 @@ const projects = [
     story: "wwe-universe",
   },
   {
-    title: "SENTINEL AI",
-    types: ["AI"],
-    description:
-      "Industrial safety platform. Ten cooperating agents combine sensor, permit and maintenance data to spot dangerous situations before they become incidents.",
-    tech: ["Python", "FastAPI", "Machine Learning"],
-    image: "sentinel-ai.webp",
-    code: "https://github.com/Dinakaran-S/safety-platform",
-    story: "sentinel-ai",
-  },
-  {
     title: "PQC Hospital Mitigation Planning",
     types: ["Security", "Research"],
     description:
-      "Planning for post-quantum cryptography migration in hospital systems.",
+      "Planning how hospitals can move to quantum-safe encryption before today's encryption can be broken.",
     tech: ["Cryptography", "Research"],
   },
 ];
 
 const filters = ["All", "Web", "AI", "Security", "Research"];
+
+function ProjectCard({ project, index, onRun }) {
+  return (
+    <motion.article
+      className={project.featured ? "project-card project-featured" : "project-card project-small"}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, delay: (index % 2) * 0.1 }}
+    >
+      {project.image && (
+        <img
+          className="project-image"
+          src={`/projects/${project.image}`}
+          alt={`Screenshot of ${project.title}`}
+          width="960"
+          height="600"
+          loading="lazy"
+        />
+      )}
+
+      <div className="project-body">
+        <h3>{project.title}</h3>
+        <p>{project.description}</p>
+
+        <div className="project-tech">
+          {project.tech.map((item) => (
+            <span key={item}>{item}</span>
+          ))}
+        </div>
+
+        <div className="project-links">
+          {project.run && (
+            <button
+              className="project-run"
+              onClick={() => {
+                onRun(project);
+                track("run", project.title);
+              }}
+              aria-label={`Run here: ${project.title}`}
+            >
+              Run here <Play size={16} />
+            </button>
+          )}
+          {project.demo && (
+            <a
+              className={project.run ? "project-demo phone-only" : "project-demo"}
+              href={project.demo}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => track("demo", project.title)}
+              aria-label={`Live demo of ${project.title}`}
+            >
+              Live demo <ArrowUpRight size={16} />
+            </a>
+          )}
+          {project.code && (
+            <a
+              href={project.code}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => track("code", project.title)}
+              aria-label={`Code for ${project.title}`}
+            >
+              Code <ArrowUpRight size={16} />
+            </a>
+          )}
+          {project.story && (
+            <a
+              href={`/projects/${project.story}/`}
+              aria-label={`Read the story of ${project.title}`}
+            >
+              Story <ArrowRight size={16} />
+            </a>
+          )}
+        </div>
+      </div>
+    </motion.article>
+  );
+}
 
 function Projects() {
   const [filter, setFilter] = useState("All");
@@ -98,6 +182,8 @@ function Projects() {
   const visible = projects.filter(
     (project) => filter === "All" || project.types.includes(filter)
   );
+  const featured = visible.filter((project) => project.featured);
+  const others = visible.filter((project) => !project.featured);
 
   return (
     <section className="projects" id="projects">
@@ -116,84 +202,34 @@ function Projects() {
         ))}
       </div>
 
-      <div className="project-grid">
-        {visible.map((project, index) => (
-          <motion.article
-            className="project-card"
-            key={project.title}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, delay: (index % 3) * 0.1 }}
-          >
-            {project.image && (
-              <img
-                className="project-image"
-                src={`/projects/${project.image}`}
-                alt={`Screenshot of ${project.title}`}
-                width="960"
-                height="600"
-                loading="lazy"
+      {featured.length > 0 && (
+        <div className="project-list">
+          {featured.map((project, index) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              index={index}
+              onRun={setRunning}
+            />
+          ))}
+        </div>
+      )}
+
+      {others.length > 0 && (
+        <>
+          {featured.length > 0 && <p className="project-more">More projects</p>}
+          <div className="project-list project-list-small">
+            {others.map((project, index) => (
+              <ProjectCard
+                key={project.title}
+                project={project}
+                index={index}
+                onRun={setRunning}
               />
-            )}
-
-            <h3>{project.title}</h3>
-            <p>{project.description}</p>
-
-            <div className="project-tech">
-              {project.tech.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
-            </div>
-
-            <div className="project-links">
-              {project.run && (
-                <button
-                  className="project-run"
-                  onClick={() => {
-                    setRunning(project);
-                    track("run", project.title);
-                  }}
-                  aria-label={`Run here: ${project.title}`}
-                >
-                  Run here <Play size={16} />
-                </button>
-              )}
-              {project.demo && (
-                <a
-                  className={project.run ? "project-demo phone-only" : "project-demo"}
-                  href={project.demo}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => track("demo", project.title)}
-                  aria-label={`Live demo of ${project.title}`}
-                >
-                  Live demo <ArrowUpRight size={16} />
-                </a>
-              )}
-              {project.code && (
-                <a
-                  href={project.code}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => track("code", project.title)}
-                  aria-label={`Code for ${project.title}`}
-                >
-                  Code <ArrowUpRight size={16} />
-                </a>
-              )}
-              {project.story && (
-                <a
-                  href={`/projects/${project.story}/`}
-                  aria-label={`Read the story of ${project.title}`}
-                >
-                  Story <ArrowRight size={16} />
-                </a>
-              )}
-            </div>
-          </motion.article>
-        ))}
-      </div>
+            ))}
+          </div>
+        </>
+      )}
 
       {running && (
         <ProjectRunner project={running} onClose={() => setRunning(null)} />

@@ -24,7 +24,8 @@ function level(count) {
 // days: an object like { "2026-12-23": 4 }
 // unit: what is being counted, for example "commit"
 // showStreak: also show the most days in a row
-function ActivityCalendar({ days, unit, showStreak = false }) {
+// children: anything to show under the squares, for example a link
+function ActivityCalendar({ days, unit, showStreak = false, children }) {
   const squares = []; // one per day
   const months = []; // the names above the squares
   let total = 0;
@@ -85,6 +86,8 @@ function ActivityCalendar({ days, unit, showStreak = false }) {
           />
         ))}
       </motion.div>
+
+      {children}
     </div>
   );
 }

@@ -51,14 +51,13 @@ function Bar({ name, value, percent, color, delay }) {
 
 function LeetCode() {
   const reduceMotion = useReducedMotion();
-  const topTopic = Math.max(...stats.topics.map((topic) => topic.solved));
 
   return (
     <section className="leetcode" id="leetcode">
-      <p className="section-label">05 / LEETCODE</p>
+      <p className="section-label">04 / LEETCODE</p>
       <h2 className="section-title">Practice, one problem at a time.</h2>
 
-      <div className="lc-grid">
+      <div className="lc-grid lc-compact">
         {totalSolved > 0 && (
           <div className="lc-card lc-solved">
             <div className="lc-ring">
@@ -101,34 +100,7 @@ function LeetCode() {
           </div>
         )}
 
-        <ActivityCalendar days={stats.days} unit="submission" showStreak />
-
-        <div className="lc-card lc-topics">
-          <h3>Top topics</h3>
-          <ul className="lc-bars">
-            {stats.topics.map((topic, index) => (
-              <Bar
-                key={topic.name}
-                name={topic.name}
-                value={topic.solved}
-                percent={(topic.solved / topTopic) * 100}
-                color="#000"
-                delay={index * 0.1}
-              />
-            ))}
-          </ul>
-        </div>
-
-        <div className="lc-card lc-languages">
-          <h3>Solved in</h3>
-          <ul>
-            {stats.languages.map((language) => (
-              <li key={language.name}>
-                <strong><CountUp value={language.solved} /></strong>
-                {language.name}
-              </li>
-            ))}
-          </ul>
+        <ActivityCalendar days={stats.days} unit="submission" showStreak>
           <div className="project-links">
             <a
               className="project-demo"
@@ -139,7 +111,7 @@ function LeetCode() {
               LeetCode profile <ArrowUpRight size={16} />
             </a>
           </div>
-        </div>
+        </ActivityCalendar>
       </div>
     </section>
   );

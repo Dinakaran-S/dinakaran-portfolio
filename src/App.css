@@ -304,17 +304,6 @@ main {
   transform: translateY(-5px);
 }
 
-.project-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.project-top h3 {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 20px;
-}
-
 .project-card p {
   color: var(--muted);
   line-height: 1.6;
@@ -350,55 +339,8 @@ main {
     grid-template-columns: 1fr;
   }
 }
-/* ---------- Research ---------- */
-.research {
-  padding: 100px 10%;
-  border-top: 1px solid var(--border);
-}
-
-.research-list {
-  margin-top: 45px;
-  display: flex;
-  flex-direction: column;
-}
-
-.research-item {
-  display: grid;
-  grid-template-columns: 100px 1fr;
-  gap: 20px;
-  padding: 30px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.research-year {
-  font-family: "Space Grotesk", sans-serif;
-  color: var(--accent);
-  font-size: 14px;
-  letter-spacing: 1px;
-}
-
-.research-body h3 {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 22px;
-  margin-bottom: 10px;
-}
-
-.research-body p {
-  color: var(--muted);
-  line-height: 1.6;
-  max-width: 650px;
-  margin-bottom: 15px;
-}
 
 @media (max-width: 800px) {
-  .research {
-    padding: 70px 5%;
-  }
-
-  .research-item {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
 }
 /* ---------- Skills ---------- */
 .skills,
@@ -428,39 +370,6 @@ main {
 }
 
 /* ---------- Achievements ---------- */
-.achievement-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-top: 45px;
-}
-
-.achievement-item {
-  display: flex;
-  gap: 18px;
-  align-items: flex-start;
-  padding: 22px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-.achievement-item svg {
-  color: var(--accent);
-  flex-shrink: 0;
-  margin-top: 3px;
-}
-
-.achievement-item h3 {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 18px;
-  margin-bottom: 6px;
-}
-
-.achievement-item p {
-  color: var(--muted);
-  line-height: 1.6;
-}
 
 @media (max-width: 800px) {
   .skills,
