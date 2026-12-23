@@ -748,3 +748,151 @@ html[data-theme="dark"] {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32' viewBox='0 0 28 32'%3E%3Cpath d='M3 3v23l6-5 4 9 5-2-4-9h8z' fill='%23ff8fc7' stroke='%23000' stroke-width='2.5' stroke-linejoin='miter'/%3E%3C/svg%3E") 3 3, pointer;
   }
 }
+
+/* ---------- Responsive layout ---------- */
+/* Very wide monitors: keep the content at most 1400px wide and centred */
+@media (min-width: 1750px) {
+  .navbar,
+  .hero,
+  .about,
+  .projects,
+  .research,
+  .skills,
+  .achievements,
+  .contact,
+  .footer {
+    padding-left: calc((100% - 1400px) / 2);
+    padding-right: calc((100% - 1400px) / 2);
+  }
+}
+
+/* Lets the hero columns shrink instead of pushing past the screen edge */
+.hero-content,
+.hero-visual {
+  min-width: 0;
+}
+
+.social-links {
+  flex-wrap: wrap;
+}
+
+.floating-tag {
+  z-index: 3;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    padding: 60px 5%;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+
+/* Large phones and small tablets: two cards side by side */
+@media (min-width: 620px) and (max-width: 800px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project-card {
+    padding: 20px;
+  }
+}
+
+/* Phones */
+@media (max-width: 500px) {
+  /* vw means "percent of the screen width", so the name always fits */
+  .hero h1 {
+    font-size: min(65px, 15.5vw);
+    text-shadow: 3px 3px 0 var(--yellow);
+  }
+
+  [data-theme="dark"] .hero h1 {
+    text-shadow: 3px 3px 0 #5b4bff;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions > * {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero-visual {
+    height: 320px;
+    max-width: 330px;
+  }
+
+  .circle-one {
+    width: 235px;
+    height: 265px;
+  }
+
+  .circle-two {
+    width: 205px;
+    height: 235px;
+  }
+
+  .visual-card {
+    width: 185px;
+    padding: 20px;
+  }
+
+  .visual-card h3 {
+    font-size: 23px;
+  }
+
+  .floating-tag {
+    padding: 8px 11px;
+    font-size: 11px;
+  }
+
+  .tag-one {
+    top: 18px;
+    right: 0;
+  }
+
+  .tag-two {
+    bottom: 0;
+    left: 0;
+  }
+
+  .tag-three {
+    bottom: 0;
+    right: 0;
+  }
+
+  .project-card,
+  .skill-group {
+    padding: 20px;
+  }
+
+  .contact-actions > * {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-actions .primary-button {
+    padding: 13px 14px;
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+}
+
+/* Touch screens: links need to be tall enough to tap */
+@media (pointer: coarse) {
+  .social-links a,
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+  }
+}
