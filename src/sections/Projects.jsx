@@ -1,53 +1,68 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
+// image: a file in public/projects/ (leave it out if there is no screenshot)
+// demo:  the live site (leave it out if there is none)
+// code:  the GitHub repo
 const projects = [
   {
     title: "Fog Mode",
     description:
-      "Finds every route between two stations, watches the riskiest train connection and suggests an alternative when it's at risk. Treats missing train data as uncertainty.",
-    tech: ["React", "TypeScript", "Python"],
-    link: "https://github.com/Dinakaran-S/fog-mode",
+      "Protects your train connections. It finds every route between two stations, warns you when a connection is at risk and suggests which train to take instead.",
+    tech: ["React", "TypeScript", "Python", "AWS"],
+    image: "fog-mode.jpg",
+    demo: "https://a4uvx1glb0.execute-api.ap-south-1.amazonaws.com/",
+    code: "https://github.com/Dinakaran-S/fog-mode",
   },
   {
     title: "Sentry",
     description:
-      "AI-assisted application security and website monitoring platform. Combines repository analysis, deterministic security checks and AI explanations.",
+      "Application security and website monitoring in one place. It scans repositories for vulnerabilities, watches site health and uses AI to explain the findings.",
     tech: ["React", "Supabase", "AI", "Security"],
-    link: "https://github.com/Dinakaran-S/sentry-1.0",
-  },
-  {
-    title: "SENTINEL AI",
-    description:
-      "Industrial safety intelligence platform. Ten cooperating agents correlate sensor, permit and maintenance data to predict incidents before they happen.",
-    tech: ["Python", "FastAPI", "Machine Learning"],
-    link: "https://github.com/Dinakaran-S/safety-platform",
+    image: "sentry.jpg",
+    demo: "https://sentry-1-0.vercel.app/",
+    code: "https://github.com/Dinakaran-S/sentry-1.0",
   },
   {
     title: "Pāṭhaka",
     description:
-      "Manuscript reader for the Mahābhārata and Rāmāyaṇa with narration, characters, a timeline and a quiz in English, Hindi, Tamil and Telugu.",
+      "Read, hear and explore the Mahābhārata and Rāmāyaṇa, with narration, characters, a timeline and a quiz in English, Hindi, Tamil and Telugu.",
     tech: ["JavaScript", "PWA", "AI"],
-    link: "https://github.com/Dinakaran-S/pathaka",
+    image: "pathaka.jpg",
+    demo: "https://dinakaran-s.github.io/pathaka/",
+    code: "https://github.com/Dinakaran-S/pathaka",
+  },
+  {
+    title: "Neutron Stars & Cosmic Collisions",
+    description:
+      "University physics project on how neutron stars form and merge, with an interactive gravitational wave simulation based on the GW170817 event, and a quiz.",
+    tech: ["JavaScript", "Physics", "Simulation"],
+    image: "neutron-stars.jpg",
+    demo: "https://dinakaran-s.github.io/obsidian/",
+    code: "https://github.com/Dinakaran-S/obsidian",
+  },
+  {
+    title: "WWE Universe",
+    description:
+      "Fan site for exploring WWE superstars, comparing them side by side, and browsing events and championships.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: "wwe-universe.jpg",
+    demo: "https://dinakaran-s.github.io/WWE/",
+    code: "https://github.com/Dinakaran-S/WWE",
+  },
+  {
+    title: "SENTINEL AI",
+    description:
+      "Industrial safety platform. Ten cooperating agents combine sensor, permit and maintenance data to spot dangerous situations before they become incidents.",
+    tech: ["Python", "FastAPI", "Machine Learning"],
+    code: "https://github.com/Dinakaran-S/safety-platform",
   },
   {
     title: "PQC Hospital Mitigation Planning",
     description:
       "Planning for post-quantum cryptography migration in hospital systems.",
     tech: ["Cryptography", "Research"],
-    link: "https://github.com/Dinakaran-S/pqc-hospital-mitigation-planning",
-  },
-  {
-    title: "Obsidian",
-    description: "A physics project.",
-    tech: ["Physics"],
-    link: "https://github.com/Dinakaran-S/obsidian",
-  },
-  {
-    title: "WWE Site",
-    description: "A WWE fan website.",
-    tech: ["Web"],
-    link: "https://github.com/Dinakaran-S/WWE",
+    code: "https://github.com/Dinakaran-S/pqc-hospital-mitigation-planning",
   },
 ];
 
@@ -59,22 +74,26 @@ function Projects() {
 
       <div className="project-grid">
         {projects.map((project, index) => (
-          <motion.a
+          <motion.article
             className="project-card"
             key={project.title}
-            href={project.link}
-            target="_blank"
-            rel="noreferrer"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, delay: index * 0.1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: (index % 3) * 0.1 }}
           >
-            <div className="project-top">
-              <h3>{project.title}</h3>
-              <ArrowUpRight size={20} />
-            </div>
+            {project.image && (
+              <img
+                className="project-image"
+                src={`/projects/${project.image}`}
+                alt={`Screenshot of ${project.title}`}
+                width="960"
+                height="600"
+                loading="lazy"
+              />
+            )}
 
+            <h3>{project.title}</h3>
             <p>{project.description}</p>
 
             <div className="project-tech">
@@ -82,7 +101,29 @@ function Projects() {
                 <span key={item}>{item}</span>
               ))}
             </div>
-          </motion.a>
+
+            <div className="project-links">
+              {project.demo && (
+                <a
+                  className="project-demo"
+                  href={project.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Live demo of ${project.title}`}
+                >
+                  Live demo <ArrowUpRight size={16} />
+                </a>
+              )}
+              <a
+                href={project.code}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Code for ${project.title}`}
+              >
+                Code <ArrowUpRight size={16} />
+              </a>
+            </div>
+          </motion.article>
         ))}
       </div>
     </section>
