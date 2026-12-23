@@ -2,6 +2,7 @@ export default {
   title: "Sentry",
   tagline: "Security checks for your code and your website, with evidence for every finding.",
   image: "sentry.webp",
+  video: "sentry.mp4",
   demo: "https://sentry-1-0.vercel.app/",
   code: "https://github.com/Dinakaran-S/sentry-1.0",
   tech: ["React", "TypeScript", "Supabase", "PostgreSQL", "AI"],

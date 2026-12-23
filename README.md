@@ -14,6 +14,8 @@ React, Vite, Framer Motion and plain CSS.
 
 - **Animated background:** isometric cubes drawn on a plain canvas, without a 3D library (`src/components/Background.jsx`)
 - **Projects that run inside the page:** "Run here" opens the live app in a pop-up (`src/components/ProjectRunner.jsx`)
+- **Demo videos:** recorded from the real apps, played only while on screen (`src/components/DemoVideo.jsx`)
+- **Quick menu:** press Ctrl+K to jump anywhere (`src/components/QuickMenu.jsx`)
 - **Story pages:** how each project was built, made from one template and one data file each (`src/StoryPage.jsx`, `src/stories/`)
 - **Skills with proof:** pick a skill to see the projects that use it (`src/sections/Skills.jsx`)
 - **Resume page:** written in one file, and the browser saves it as a one-page PDF (`src/resume.js`, `src/ResumePage.jsx`)
@@ -49,4 +51,4 @@ Then open http://localhost:5173.
 | `src/stories/` | The text of each project story |
 | `src/data/` | Saved LeetCode and GitHub numbers |
 | `src/brutalism.css` | The theme |
-| `public/` | Images, fonts and icons |
+| `public/` | Images, videos, fonts and icons |

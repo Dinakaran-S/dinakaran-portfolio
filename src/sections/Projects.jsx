@@ -2,9 +2,11 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import ProjectRunner from "../components/ProjectRunner";
+import DemoVideo from "../components/DemoVideo";
 import { track } from "../track";
 
 // image: a file in public/projects/ (leave it out if there is no screenshot)
+// video: a short silent video in public/videos/ (leave it out if there is none)
 // demo:  the live site (leave it out if there is none)
 // run:   true if the demo can run inside this page. Some sites block this.
 // code:  the GitHub repo (leave it out if the repo is private)
@@ -20,6 +22,7 @@ const projects = [
       "Protects your train connections. It finds every route between two stations, warns you when a connection is at risk and suggests which train to take instead. The online demo uses simulated trains.",
     tech: ["React", "TypeScript", "Python", "AWS"],
     image: "fog-mode.webp",
+    video: "fog-mode.mp4",
     demo: "https://a4uvx1glb0.execute-api.ap-south-1.amazonaws.com/",
     code: "https://github.com/Dinakaran-S/fog-mode",
     story: "fog-mode",
@@ -32,6 +35,7 @@ const projects = [
       "Application security and website monitoring in one place. It scans repositories for vulnerabilities, watches site health and uses AI to explain the findings.",
     tech: ["React", "Supabase", "AI", "Security"],
     image: "sentry.webp",
+    video: "sentry.mp4",
     demo: "https://sentry-1-0.vercel.app/",
     run: true,
     code: "https://github.com/Dinakaran-S/sentry-1.0",
@@ -45,6 +49,7 @@ const projects = [
       "Industrial safety platform. Ten cooperating agents combine sensor, permit and maintenance data to spot dangerous situations before they become incidents.",
     tech: ["Python", "FastAPI", "Machine Learning"],
     image: "sentinel-ai.webp",
+    video: "sentinel-ai.mp4",
     code: "https://github.com/Dinakaran-S/safety-platform",
     story: "sentinel-ai",
   },
@@ -107,6 +112,17 @@ const projects = [
 const filters = ["All", "Web", "AI", "Security", "Research"];
 
 function ProjectCard({ project, index, onRun }) {
+  const picture = project.image && (
+    <img
+      className="project-image"
+      src={`/projects/${project.image}`}
+      alt={`Screenshot of ${project.title}`}
+      width="960"
+      height="600"
+      loading="lazy"
+    />
+  );
+
   return (
     <motion.article
       className={project.featured ? "project-card project-featured" : "project-card project-small"}
@@ -115,15 +131,12 @@ function ProjectCard({ project, index, onRun }) {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, delay: (index % 2) * 0.1 }}
     >
-      {project.image && (
-        <img
-          className="project-image"
-          src={`/projects/${project.image}`}
-          alt={`Screenshot of ${project.title}`}
-          width="960"
-          height="600"
-          loading="lazy"
-        />
+      {project.video ? (
+        <DemoVideo video={project.video} title={project.title}>
+          {picture}
+        </DemoVideo>
+      ) : (
+        picture
       )}
 
       <div className="project-body">

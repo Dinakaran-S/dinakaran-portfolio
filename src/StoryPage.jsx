@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import ThemeToggle from "./components/ThemeToggle";
+import QuickMenu from "./components/QuickMenu";
+import DemoVideo from "./components/DemoVideo";
 import Footer from "./components/Footer";
 import stories from "./stories";
 import { track } from "./track";
@@ -21,6 +23,17 @@ function StoryPage({ name }) {
   const place = names.indexOf(name);
   const next = [1, 2].map((step) => names[(place + step) % names.length]);
 
+  const picture = (
+    <img
+      className="project-image"
+      src={`/projects/${story.image}`}
+      alt={`Screenshot of ${story.title}`}
+      width="960"
+      height="600"
+      fetchPriority="high"
+    />
+  );
+
   return (
     <>
       <header className="navbar">
@@ -28,6 +41,7 @@ function StoryPage({ name }) {
         <a href="/#projects" className="story-back">
           <ArrowLeft size={18} /> All projects
         </a>
+        <QuickMenu />
         <ThemeToggle />
       </header>
 
@@ -68,14 +82,13 @@ function StoryPage({ name }) {
             </div>
           </div>
 
-          <img
-            className="project-image"
-            src={`/projects/${story.image}`}
-            alt={`Screenshot of ${story.title}`}
-            width="960"
-            height="600"
-            fetchPriority="high"
-          />
+          {story.video ? (
+            <DemoVideo video={story.video} title={story.title}>
+              {picture}
+            </DemoVideo>
+          ) : (
+            picture
+          )}
         </div>
 
         <dl className="story-facts">

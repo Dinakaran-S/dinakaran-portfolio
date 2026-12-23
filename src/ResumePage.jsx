@@ -1,5 +1,6 @@
 import { ArrowLeft, Download } from "lucide-react";
 import ThemeToggle from "./components/ThemeToggle";
+import QuickMenu from "./components/QuickMenu";
 import Footer from "./components/Footer";
 import resume from "./resume";
 import { track } from "./track";
@@ -20,6 +21,7 @@ function ResumePage() {
         <a href="/" className="story-back">
           <ArrowLeft size={18} /> Home
         </a>
+        <QuickMenu />
         <ThemeToggle />
       </header>
 

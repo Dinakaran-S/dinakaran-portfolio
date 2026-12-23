@@ -3,6 +3,7 @@ export default {
   tagline: "Will I make my next train? An answer you can trust, even when the data is patchy.",
   credit: "The online demo uses simulated trains. Real Boston trains need the version you run yourself.",
   image: "fog-mode.webp",
+  video: "fog-mode.mp4",
   demo: "https://a4uvx1glb0.execute-api.ap-south-1.amazonaws.com/",
   code: "https://github.com/Dinakaran-S/fog-mode",
   tech: ["React", "TypeScript", "Python", "AWS Lambda", "DynamoDB"],
