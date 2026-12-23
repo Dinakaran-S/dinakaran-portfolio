@@ -1,7 +1,7 @@
 export default {
   title: "SENTINEL AI",
   tagline: "Ten small agents that spot dangerous situations in a factory before they become accidents.",
-  image: "sentinel-ai.jpg",
+  image: "sentinel-ai.webp",
   code: "https://github.com/Dinakaran-S/safety-platform",
   tech: ["Python", "FastAPI", "scikit-learn", "NetworkX"],
   facts: [

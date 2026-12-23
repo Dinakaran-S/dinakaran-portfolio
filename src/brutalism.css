@@ -1526,3 +1526,49 @@ html[data-theme="dark"] {
 [data-theme="dark"] .photo-frame {
   box-shadow: 10px 10px 0 var(--text);
 }
+
+.story-credit {
+  margin: -10px 0 24px;
+  font-weight: 700;
+}
+
+/* ---------- 404 page ---------- */
+.not-found-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.not-found {
+  flex: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  padding: 60px 5%;
+  text-align: center;
+}
+
+.not-found-code {
+  padding: 0 30px;
+  background: var(--yellow);
+  color: #000;
+  border: 4px solid #000;
+  box-shadow: 10px 10px 0 #000;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(90px, 20vw, 190px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+[data-theme="dark"] .not-found-code {
+  box-shadow: 10px 10px 0 var(--text);
+}
+
+.not-found h1 {
+  margin-top: 20px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: 1.1;
+  text-transform: uppercase;
+}

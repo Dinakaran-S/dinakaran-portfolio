@@ -15,12 +15,16 @@ const reveal = {
 
 function StoryPage({ name }) {
   const story = stories[name];
-  const others = Object.entries(stories).filter(([key]) => key !== name);
+
+  // The two stories that come after this one, going back to the start at the end
+  const names = Object.keys(stories);
+  const place = names.indexOf(name);
+  const next = [1, 2].map((step) => names[(place + step) % names.length]);
 
   return (
     <>
       <header className="navbar">
-        <a href="/" className="logo" aria-label="Home">D<span>.</span></a>
+        <a href="/" className="logo" aria-label="D. Go home">D<span>.</span></a>
         <a href="/#projects" className="story-back">
           <ArrowLeft size={18} /> All projects
         </a>
@@ -33,6 +37,7 @@ function StoryPage({ name }) {
             <p className="section-label">PROJECT STORY</p>
             <h1>{story.title}</h1>
             <p className="story-tagline">{story.tagline}</p>
+            {story.credit && <p className="story-credit">{story.credit}</p>}
 
             <div className="project-tech">
               {story.tech.map((item) => (
@@ -69,6 +74,7 @@ function StoryPage({ name }) {
             alt={`Screenshot of ${story.title}`}
             width="960"
             height="600"
+            fetchPriority="high"
           />
         </div>
 
@@ -89,7 +95,7 @@ function StoryPage({ name }) {
         </motion.section>
 
         <motion.section {...reveal}>
-          <h2>What I built</h2>
+          <h2>What {story.team ? "we" : "I"} built</h2>
           <ul>
             {story.built.map((text) => (
               <li key={text}>{text}</li>
@@ -126,7 +132,7 @@ function StoryPage({ name }) {
         </section>
 
         <motion.section {...reveal}>
-          <h2>What I learned</h2>
+          <h2>What {story.team ? "we" : "I"} learned</h2>
           <ul>
             {story.learned.map((text) => (
               <li key={text}>{text}</li>
@@ -135,9 +141,9 @@ function StoryPage({ name }) {
         </motion.section>
 
         <nav className="story-next" aria-label="More project stories">
-          {others.map(([key, other]) => (
+          {next.map((key) => (
             <a key={key} href={`/projects/${key}/`}>
-              {other.title} <ArrowRight size={20} />
+              {stories[key].title} <ArrowRight size={20} />
             </a>
           ))}
         </nav>

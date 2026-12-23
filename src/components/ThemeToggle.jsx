@@ -4,7 +4,7 @@ import { Moon, Sun } from "lucide-react";
 function ThemeToggle() {
   // index.html sets data-theme before the page appears, so start from that
   const [theme, setTheme] = useState(
-    () => document.documentElement.dataset.theme || "light"
+    () => document.documentElement.dataset.theme || "dark"
   );
   const isDark = theme === "dark";
 

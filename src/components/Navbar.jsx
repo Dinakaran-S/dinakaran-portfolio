@@ -23,7 +23,7 @@ function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7 }}
     >
-      <a href="#" className="logo">D<span>.</span></a>
+      <a href="#" className="logo" aria-label="D. Back to top">D<span>.</span></a>
 
       <div className={open ? "nav-links open" : "nav-links"}>
         {links.map((link) => (

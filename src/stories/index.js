@@ -1,10 +1,16 @@
 import fogMode from "./fog-mode";
 import sentry from "./sentry";
 import sentinelAi from "./sentinel-ai";
+import pathaka from "./pathaka";
+import neutronStars from "./neutron-stars";
+import wweUniverse from "./wwe-universe";
 
 // The names match the folders in projects/
 export default {
   "fog-mode": fogMode,
   sentry,
   "sentinel-ai": sentinelAi,
+  pathaka,
+  "neutron-stars": neutronStars,
+  "wwe-universe": wweUniverse,
 };

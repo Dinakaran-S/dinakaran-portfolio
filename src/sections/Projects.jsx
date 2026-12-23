@@ -17,7 +17,7 @@ const projects = [
     description:
       "Protects your train connections. It finds every route between two stations, warns you when a connection is at risk and suggests which train to take instead.",
     tech: ["React", "TypeScript", "Python", "AWS"],
-    image: "fog-mode.jpg",
+    image: "fog-mode.webp",
     demo: "https://a4uvx1glb0.execute-api.ap-south-1.amazonaws.com/",
     code: "https://github.com/Dinakaran-S/fog-mode",
     story: "fog-mode",
@@ -28,7 +28,7 @@ const projects = [
     description:
       "Application security and website monitoring in one place. It scans repositories for vulnerabilities, watches site health and uses AI to explain the findings.",
     tech: ["React", "Supabase", "AI", "Security"],
-    image: "sentry.jpg",
+    image: "sentry.webp",
     demo: "https://sentry-1-0.vercel.app/",
     run: true,
     code: "https://github.com/Dinakaran-S/sentry-1.0",
@@ -40,10 +40,11 @@ const projects = [
     description:
       "Read, hear and explore the Mahābhārata and Rāmāyaṇa, with narration, characters, a timeline and a quiz in English, Hindi, Tamil and Telugu.",
     tech: ["JavaScript", "PWA", "AI"],
-    image: "pathaka.jpg",
+    image: "pathaka.webp",
     demo: "https://dinakaran-s.github.io/pathaka/",
     run: true,
     code: "https://github.com/Dinakaran-S/pathaka",
+    story: "pathaka",
   },
   {
     title: "Neutron Stars & Cosmic Collisions",
@@ -51,10 +52,11 @@ const projects = [
     description:
       "University physics project on how neutron stars form and merge, with an interactive gravitational wave simulation based on the GW170817 event, and a quiz.",
     tech: ["JavaScript", "Physics", "Simulation"],
-    image: "neutron-stars.jpg",
+    image: "neutron-stars.webp",
     demo: "https://dinakaran-s.github.io/obsidian/",
     run: true,
     code: "https://github.com/Dinakaran-S/obsidian",
+    story: "neutron-stars",
   },
   {
     title: "WWE Universe",
@@ -62,10 +64,11 @@ const projects = [
     description:
       "Fan site for exploring WWE superstars, comparing them side by side, and browsing events and championships.",
     tech: ["HTML", "CSS", "JavaScript"],
-    image: "wwe-universe.jpg",
+    image: "wwe-universe.webp",
     demo: "https://dinakaran-s.github.io/WWE/",
     run: true,
     code: "https://github.com/Dinakaran-S/WWE",
+    story: "wwe-universe",
   },
   {
     title: "SENTINEL AI",
@@ -73,7 +76,7 @@ const projects = [
     description:
       "Industrial safety platform. Ten cooperating agents combine sensor, permit and maintenance data to spot dangerous situations before they become incidents.",
     tech: ["Python", "FastAPI", "Machine Learning"],
-    image: "sentinel-ai.jpg",
+    image: "sentinel-ai.webp",
     code: "https://github.com/Dinakaran-S/safety-platform",
     story: "sentinel-ai",
   },
@@ -151,7 +154,7 @@ function Projects() {
                     setRunning(project);
                     track("run", project.title);
                   }}
-                  aria-label={`Run ${project.title} here`}
+                  aria-label={`Run here: ${project.title}`}
                 >
                   Run here <Play size={16} />
                 </button>

@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 
 // Newest first. To show a certificate image, put the file in
 // public/certificates/ and set `image` to its name (or leave it as "").
+// preview is a smaller copy for the card. It is optional.
 const achievements = [
   {
     title: "Winter Hacks, Bharat Builds Tour",
@@ -12,6 +13,7 @@ const achievements = [
       "Online hackathon (Event 03 of the Bharat Builds Tour). Built a project on AWS around the winter and festive season theme.",
     tags: ["Hackathon", "AWS", "Participant"],
     image: "winter-hacks.jpg",
+    preview: "winter-hacks.webp",
   },
   {
     title: "Adobe University Hackathon",
@@ -21,6 +23,7 @@ const achievements = [
       "Took part in the Adobe University Hackathon, representing Amrita Vishwa Vidyapeetham, Chennai.",
     tags: ["Hackathon", "Adobe", "Participant"],
     image: "adobe-hackathon.jpg",
+    preview: "adobe-hackathon.webp",
   },
   {
     title: "System Siege (24-hour hackathon)",
@@ -30,6 +33,7 @@ const achievements = [
       "Competed non-stop for 24 hours as Team FBI Cortex.",
     tags: ["Hackathon", "24 hours", "Participant"],
     image: "system-siege.jpg",
+    preview: "system-siege.webp",
   },
   {
     title: "Tantrotsav, Flash 2.0",
@@ -39,6 +43,7 @@ const achievements = [
       "Participated in the Flash 2.0 event of Tantrotsav, a national-level tech fest (4th edition).",
     tags: ["Tech fest", "National level", "Participant"],
     image: "tantrotsav.jpg",
+    preview: "tantrotsav.webp",
   },
   {
     title: "Hack-A-Ruckus 2.0, Random(Compile) 2.0",
@@ -48,6 +53,7 @@ const achievements = [
       "Took part in the online prelims as Team The Trio.",
     tags: ["Hackathon", "Prelims", "Participant"],
     image: "hack-a-ruckus.jpg",
+    preview: "hack-a-ruckus.webp",
   },
 ];
 
@@ -72,7 +78,7 @@ function Achievements() {
             {item.image && (
               <img
                 className="project-image certificate-image"
-                src={`/certificates/${item.image}`}
+                src={`/certificates/${item.preview || item.image}`}
                 alt={`Certificate for ${item.title}`}
                 width="1600"
                 height="1131"
