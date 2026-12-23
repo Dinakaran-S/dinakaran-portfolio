@@ -1,0 +1,467 @@
+/* =====================================================
+   NEO-BRUTALISM THEME
+   Loaded after App.css, so these rules override it.
+   To go back to the old look, remove the import line.
+   ===================================================== */
+
+:root {
+  --background: #fff6d6;
+  --surface: #ffffff;
+  --text: #000000;
+  --muted: #222222;
+  --accent: #ff4d2e;
+  --border: #000000;
+
+  --yellow: #ffe14d;
+  --pink: #ff8fc7;
+  --blue: #7cc4ff;
+  --green: #7dffa0;
+
+  --line: 3px solid #000;
+  --shadow: 6px 6px 0 #000;
+  --shadow-small: 4px 4px 0 #000;
+
+  background: var(--background);
+  color: var(--text);
+}
+
+body {
+  background: var(--background);
+  /* faint grid paper background */
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+::selection {
+  background: var(--yellow);
+  color: #000;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background: var(--yellow);
+  backdrop-filter: none;
+  border-bottom: 4px solid #000;
+}
+
+.logo {
+  background: #000;
+  color: var(--yellow);
+  padding: 0 14px;
+  font-weight: 800;
+}
+
+.logo span {
+  color: var(--pink);
+}
+
+.nav-links a {
+  color: #000;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 10px;
+  border: 3px solid transparent;
+  transition: none;
+}
+
+.nav-links a:hover {
+  color: #000;
+  background: #fff;
+  border-color: #000;
+  box-shadow: var(--shadow-small);
+  transform: translate(-2px, -2px);
+}
+
+/* ---------- Buttons ---------- */
+.nav-button,
+.primary-button,
+.secondary-button {
+  border: var(--line);
+  border-radius: 0;
+  box-shadow: var(--shadow-small);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: none;
+}
+
+.nav-button,
+.primary-button {
+  background: var(--accent);
+  color: #000;
+}
+
+.secondary-button {
+  background: #fff;
+  color: #000;
+}
+
+.nav-button:hover,
+.primary-button:hover,
+.secondary-button:hover {
+  background: var(--blue);
+  color: #000;
+  border-color: #000;
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 #000;
+}
+
+.nav-button:active,
+.primary-button:active,
+.secondary-button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #000;
+}
+
+/* ---------- Hero ---------- */
+.availability {
+  background: var(--green);
+  color: #000;
+  border: var(--line);
+  border-radius: 0;
+  box-shadow: var(--shadow-small);
+  font-weight: 700;
+}
+
+.status-dot {
+  border-radius: 0;
+  background: #000;
+}
+
+.hero-intro {
+  color: #000;
+  font-weight: 800;
+}
+
+.hero h1 {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -3px;
+  text-shadow: 5px 5px 0 var(--yellow);
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero h2 {
+  font-weight: 800;
+}
+
+.hero h2 span {
+  color: #000;
+  background: var(--pink);
+  padding: 0 8px;
+}
+
+.hero-description {
+  color: #000;
+  font-weight: 500;
+  border-left: 6px solid #000;
+  padding-left: 16px;
+}
+
+.social-links {
+  color: #000;
+  font-weight: 700;
+}
+
+.social-links a {
+  border-bottom: 3px solid #000;
+}
+
+.social-links a:hover {
+  color: #000;
+  background: var(--yellow);
+}
+
+.visual-circle {
+  border: var(--line);
+  border-radius: 0;
+}
+
+.circle-one {
+  background: var(--blue);
+  transform: rotate(8deg);
+}
+
+.circle-two {
+  background: var(--yellow);
+  border-color: #000;
+  transform: rotate(-6deg);
+}
+
+.visual-card {
+  background: #fff;
+  border: 4px solid #000;
+  border-radius: 0;
+  box-shadow: 8px 8px 0 #000;
+}
+
+.visual-card > svg,
+.visual-card h3:nth-of-type(2) {
+  color: var(--accent);
+}
+
+.visual-card h3 {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.visual-card p {
+  color: #000;
+  font-weight: 700;
+}
+
+.floating-tag {
+  border: var(--line);
+  border-radius: 0;
+  box-shadow: var(--shadow-small);
+  font-weight: 800;
+  text-transform: uppercase;
+  background: var(--pink);
+}
+
+.tag-two {
+  background: var(--green);
+}
+
+.tag-three {
+  background: var(--yellow);
+}
+
+/* ---------- Shared section styles ---------- */
+.about,
+.projects,
+.research,
+.skills,
+.achievements,
+.contact,
+.placeholder-section {
+  border-top: 4px solid #000;
+}
+
+.section-label {
+  display: inline-block;
+  background: #000;
+  color: var(--yellow);
+  padding: 6px 12px;
+  font-weight: 800;
+}
+
+.section-title {
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin-top: 25px;
+}
+
+/* ---------- About ---------- */
+.about-text {
+  color: #000;
+  font-weight: 500;
+}
+
+.fact-card {
+  background: var(--yellow);
+  border: var(--line);
+  border-radius: 0;
+  box-shadow: var(--shadow);
+}
+
+.fact-card:nth-child(2) {
+  background: var(--pink);
+}
+
+.fact-card:nth-child(3) {
+  background: var(--blue);
+}
+
+.fact-card span {
+  color: #000;
+  font-weight: 700;
+}
+
+/* ---------- Projects ---------- */
+.project-card {
+  background: #fff;
+  border: var(--line);
+  border-radius: 0;
+  box-shadow: var(--shadow);
+  transition: none;
+}
+
+.project-card:nth-child(4n + 1) { background: var(--yellow); }
+.project-card:nth-child(4n + 2) { background: var(--blue); }
+.project-card:nth-child(4n + 3) { background: var(--pink); }
+.project-card:nth-child(4n + 4) { background: var(--green); }
+
+.project-card:hover {
+  border-color: #000;
+  transform: translate(-4px, -4px);
+  box-shadow: 10px 10px 0 #000;
+}
+
+.project-top h3 {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.project-card p {
+  color: #000;
+  font-weight: 500;
+}
+
+.project-tech span {
+  background: #fff;
+  color: #000;
+  border: 2px solid #000;
+  border-radius: 0;
+  font-weight: 700;
+}
+
+/* ---------- Research ---------- */
+.research-item {
+  border-bottom: var(--line);
+}
+
+.research-year {
+  align-self: start;
+  background: var(--accent);
+  color: #000;
+  border: var(--line);
+  padding: 6px 10px;
+  text-align: center;
+  font-weight: 800;
+}
+
+.research-body h3 {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.research-body p {
+  color: #000;
+  font-weight: 500;
+}
+
+/* ---------- Skills ---------- */
+.skill-group {
+  background: #fff;
+  border: var(--line);
+  border-radius: 0;
+  box-shadow: var(--shadow);
+}
+
+.skill-group:nth-child(odd) {
+  background: var(--blue);
+}
+
+.skill-group:nth-child(even) {
+  background: var(--green);
+}
+
+.skill-group h3 {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* ---------- Achievements ---------- */
+.achievement-item {
+  background: #fff;
+  border: var(--line);
+  border-radius: 0;
+  box-shadow: var(--shadow-small);
+}
+
+.achievement-item:nth-child(odd) {
+  background: var(--yellow);
+}
+
+.achievement-item svg {
+  color: #000;
+}
+
+.achievement-item h3 {
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.achievement-item p {
+  color: #000;
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  background: var(--pink);
+}
+
+.contact-text {
+  color: #000;
+  font-weight: 600;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: #000;
+  color: #fff;
+  border-top: 4px solid #000;
+  font-weight: 700;
+}
+
+.footer-links a {
+  border-bottom: 3px solid var(--yellow);
+}
+
+.footer-links a:hover {
+  color: #000;
+  background: var(--yellow);
+}
+
+/* ---------- Mobile menu ---------- */
+.menu-button {
+  background: #fff;
+  border: var(--line);
+  border-radius: 0;
+  box-shadow: var(--shadow-small);
+  color: #000;
+}
+
+.menu-button:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+@media (max-width: 800px) {
+  .nav-links.open {
+    background: var(--yellow);
+    border-bottom: 4px solid #000;
+  }
+
+  .nav-links.open a {
+    border: 0;
+    border-top: 3px solid #000;
+    box-shadow: none;
+    transform: none;
+    padding: 16px 5%;
+  }
+
+  .nav-links.open a:hover {
+    background: #fff;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+}
+
+/* Keyboard focus: very visible */
+a:focus-visible,
+button:focus-visible {
+  outline: 4px solid #000;
+  outline-offset: 3px;
+  background: var(--yellow);
+}
