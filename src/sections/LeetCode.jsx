@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import ActivityCalendar from "../components/ActivityCalendar";
 import CountUp from "../components/CountUp";
 import stats from "../data/leetcode.json"; // refresh it with: npm run stats
 
@@ -99,6 +100,8 @@ function LeetCode() {
             </ul>
           </div>
         )}
+
+        <ActivityCalendar days={stats.days} unit="submission" showStreak />
 
         <div className="lc-card lc-topics">
           <h3>Top topics</h3>

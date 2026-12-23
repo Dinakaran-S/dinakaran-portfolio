@@ -10,6 +10,7 @@ const query = `
   query ($username: String!) {
     allQuestionsCount { difficulty count }
     matchedUser(username: $username) {
+      userCalendar { submissionCalendar }
       submitStatsGlobal { acSubmissionNum { difficulty count } }
       languageProblemCount { languageName problemsSolved }
       tagProblemCounts {
@@ -38,6 +39,13 @@ if (!user) throw new Error(`No LeetCode data found for ${username}. The file was
 const countOf = (list, difficulty) =>
   list.find((item) => item.difficulty === difficulty).count;
 
+// LeetCode sends each day as seconds since 1970. Turn it into a date like 2026-12-23.
+const days = Object.fromEntries(
+  Object.entries(JSON.parse(user.userCalendar.submissionCalendar))
+    .map(([seconds, count]) => [new Date(seconds * 1000).toISOString().slice(0, 10), count])
+    .sort()
+);
+
 const biggestFirst = (a, b) => b.solved - a.solved;
 
 const stats = {
@@ -56,6 +64,7 @@ const stats = {
     .map((item) => ({ name: item.tagName, solved: item.problemsSolved }))
     .sort(biggestFirst)
     .slice(0, 6),
+  days,
 };
 
 const saved = await saveIfChanged(FILE, stats);
