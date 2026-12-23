@@ -1,0 +1,61 @@
+{
+  "username": "Dinakaran_Saravanan",
+  "updated": "2026-12-23",
+  "solved": [
+    {
+      "level": "Easy",
+      "solved": 25,
+      "total": 982
+    },
+    {
+      "level": "Medium",
+      "solved": 5,
+      "total": 2166
+    },
+    {
+      "level": "Hard",
+      "solved": 0,
+      "total": 1004
+    }
+  ],
+  "languages": [
+    {
+      "name": "Python",
+      "solved": 18
+    },
+    {
+      "name": "C",
+      "solved": 12
+    },
+    {
+      "name": "Java",
+      "solved": 1
+    }
+  ],
+  "topics": [
+    {
+      "name": "Math",
+      "solved": 17
+    },
+    {
+      "name": "Array",
+      "solved": 12
+    },
+    {
+      "name": "Two Pointers",
+      "solved": 8
+    },
+    {
+      "name": "Hash Table",
+      "solved": 6
+    },
+    {
+      "name": "Recursion",
+      "solved": 5
+    },
+    {
+      "name": "String",
+      "solved": 5
+    }
+  ]
+}

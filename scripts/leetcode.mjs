@@ -1,0 +1,61 @@
+// Gets your latest public LeetCode stats and saves them for the website.
+// Run it with: npm run leetcode
+import { readFile, writeFile } from "node:fs/promises";
+
+const FILE = new URL("../src/data/leetcode.json", import.meta.url);
+const { username } = JSON.parse(await readFile(FILE, "utf8"));
+
+const query = `
+  query ($username: String!) {
+    allQuestionsCount { difficulty count }
+    matchedUser(username: $username) {
+      submitStatsGlobal { acSubmissionNum { difficulty count } }
+      languageProblemCount { languageName problemsSolved }
+      tagProblemCounts {
+        advanced { tagName problemsSolved }
+        intermediate { tagName problemsSolved }
+        fundamental { tagName problemsSolved }
+      }
+    }
+  }`;
+
+const response = await fetch("https://leetcode.com/graphql", {
+  method: "POST",
+  headers: {
+    "content-type": "application/json",
+    referer: "https://leetcode.com/",
+  },
+  body: JSON.stringify({ query, variables: { username } }),
+});
+
+if (!response.ok) throw new Error(`LeetCode answered ${response.status}. Try again later.`);
+
+const { data } = await response.json();
+const user = data?.matchedUser;
+if (!user) throw new Error(`No LeetCode data found for ${username}. The file was not changed.`);
+
+const countOf = (list, difficulty) =>
+  list.find((item) => item.difficulty === difficulty).count;
+
+const biggestFirst = (a, b) => b.solved - a.solved;
+
+const stats = {
+  username,
+  updated: new Date().toISOString().slice(0, 10),
+  solved: ["Easy", "Medium", "Hard"].map((level) => ({
+    level,
+    solved: countOf(user.submitStatsGlobal.acSubmissionNum, level),
+    total: countOf(data.allQuestionsCount, level),
+  })),
+  languages: user.languageProblemCount
+    .map((item) => ({ name: item.languageName, solved: item.problemsSolved }))
+    .sort(biggestFirst),
+  topics: Object.values(user.tagProblemCounts)
+    .flat()
+    .map((item) => ({ name: item.tagName, solved: item.problemsSolved }))
+    .sort(biggestFirst)
+    .slice(0, 6),
+};
+
+await writeFile(FILE, JSON.stringify(stats, null, 2) + "\n");
+console.log("Saved to src/data/leetcode.json:", stats.solved);
