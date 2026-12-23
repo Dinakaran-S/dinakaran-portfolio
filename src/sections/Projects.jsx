@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
+import ProjectRunner from "../components/ProjectRunner";
 
 // image: a file in public/projects/ (leave it out if there is no screenshot)
 // demo:  the live site (leave it out if there is none)
+// run:   true if the demo can run inside this page. Some sites block this.
 // code:  the GitHub repo (leave it out if the repo is private)
 // types: which filter buttons show this project
 const projects = [
@@ -25,6 +27,7 @@ const projects = [
     tech: ["React", "Supabase", "AI", "Security"],
     image: "sentry.jpg",
     demo: "https://sentry-1-0.vercel.app/",
+    run: true,
     code: "https://github.com/Dinakaran-S/sentry-1.0",
   },
   {
@@ -35,6 +38,7 @@ const projects = [
     tech: ["JavaScript", "PWA", "AI"],
     image: "pathaka.jpg",
     demo: "https://dinakaran-s.github.io/pathaka/",
+    run: true,
     code: "https://github.com/Dinakaran-S/pathaka",
   },
   {
@@ -45,6 +49,7 @@ const projects = [
     tech: ["JavaScript", "Physics", "Simulation"],
     image: "neutron-stars.jpg",
     demo: "https://dinakaran-s.github.io/obsidian/",
+    run: true,
     code: "https://github.com/Dinakaran-S/obsidian",
   },
   {
@@ -55,6 +60,7 @@ const projects = [
     tech: ["HTML", "CSS", "JavaScript"],
     image: "wwe-universe.jpg",
     demo: "https://dinakaran-s.github.io/WWE/",
+    run: true,
     code: "https://github.com/Dinakaran-S/WWE",
   },
   {
@@ -79,6 +85,7 @@ const filters = ["All", "Web", "AI", "Security", "Research"];
 
 function Projects() {
   const [filter, setFilter] = useState("All");
+  const [running, setRunning] = useState(null); // the project in the pop-up
 
   const visible = projects.filter(
     (project) => filter === "All" || project.types.includes(filter)
@@ -132,9 +139,18 @@ function Projects() {
             </div>
 
             <div className="project-links">
+              {project.run && (
+                <button
+                  className="project-run"
+                  onClick={() => setRunning(project)}
+                  aria-label={`Run ${project.title} here`}
+                >
+                  Run here <Play size={16} />
+                </button>
+              )}
               {project.demo && (
                 <a
-                  className="project-demo"
+                  className={project.run ? "project-demo phone-only" : "project-demo"}
                   href={project.demo}
                   target="_blank"
                   rel="noreferrer"
@@ -157,6 +173,10 @@ function Projects() {
           </motion.article>
         ))}
       </div>
+
+      {running && (
+        <ProjectRunner project={running} onClose={() => setRunning(null)} />
+      )}
     </section>
   );
 }
