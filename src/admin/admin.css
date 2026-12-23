@@ -1,0 +1,257 @@
+/* ---------- Admin page ---------- */
+.admin-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px max(20px, calc(50vw - 430px));
+  background: var(--yellow);
+  border-bottom: 4px solid #000;
+}
+
+.admin-bar .logo {
+  margin-right: auto;
+}
+
+.admin-bar button,
+.admin-sign-in form button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.admin,
+.admin-sign-in {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 50px 20px 100px;
+}
+
+.admin-sign-in {
+  max-width: 560px;
+}
+
+.admin h1,
+.admin-sign-in h1 {
+  margin-bottom: 16px;
+  font-size: 44px;
+}
+
+.admin-sheet,
+.admin-sign-in form,
+.admin-sign-in > details {
+  margin-top: 30px;
+  padding: 26px;
+  background: #fff;
+  color: #000;
+  border: var(--line);
+  box-shadow: var(--shadow);
+  color-scheme: light;
+}
+
+.admin-sheet h2 {
+  margin-bottom: 6px;
+}
+
+.admin-sign-in a,
+.admin-news a {
+  color: #000;
+  font-weight: 700;
+}
+
+.admin-sign-in ol {
+  margin: 14px 0;
+  padding-left: 22px;
+  line-height: 1.8;
+}
+
+.admin-sign-in summary,
+.admin-list summary {
+  cursor: inherit;
+  font-weight: 800;
+}
+
+/* Boxes to fill in */
+.admin-field {
+  min-width: 0;
+  margin: 22px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.admin-field > label:not(.admin-tick),
+.admin-field legend {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+
+.admin-field > p {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.admin-field :is(input[type="text"], input[type="password"], textarea) {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  background: #fff;
+  color: #000;
+  border: var(--line);
+  border-radius: 0;
+  font: inherit;
+  resize: vertical;
+}
+
+.admin-field :is(input, textarea):focus-visible {
+  outline: 4px solid var(--violet);
+  outline-offset: 0;
+}
+
+.admin-field img {
+  display: block;
+  max-width: min(320px, 100%);
+  max-height: 240px;
+  margin-bottom: 12px;
+  border: var(--line);
+}
+
+.admin-tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  font-weight: 600;
+}
+
+.admin-tick input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: #000;
+}
+
+.admin-sign-in form .admin-tick {
+  margin: 16px 0;
+}
+
+/* Lists of items */
+.admin-list {
+  margin-top: 16px;
+}
+
+.admin-list details {
+  margin-top: 12px;
+  border: var(--line);
+}
+
+.admin-list summary {
+  padding: 13px 16px;
+}
+
+.admin-list summary:hover {
+  background: var(--yellow);
+}
+
+.admin-list details[open] > summary {
+  background: var(--blue);
+  border-bottom: var(--line);
+}
+
+.admin-item {
+  padding: 0 16px 20px;
+}
+
+.admin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.admin-item > .admin-row {
+  margin-top: 26px;
+}
+
+.admin-row input[type="file"] {
+  max-width: 100%;
+  font: inherit;
+}
+
+.admin-list button,
+.admin-field button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  background: #fff;
+  color: #000;
+  border: var(--line);
+  box-shadow: 3px 3px 0 #000;
+  font-weight: 700;
+}
+
+.admin-list button:hover {
+  background: var(--yellow);
+}
+
+.admin-list button.admin-danger {
+  background: var(--accent);
+}
+
+.admin-bar button:disabled,
+.admin-sign-in button:disabled,
+.admin-list button:disabled {
+  background: #ddd;
+  color: #444;
+  box-shadow: none;
+}
+
+/* Messages */
+.admin-news > * {
+  margin-top: 16px;
+  padding: 14px 18px;
+  color: #000;
+  border: var(--line);
+  font-weight: 700;
+}
+
+.admin-news ul {
+  margin-top: 6px;
+  padding-left: 20px;
+}
+
+.admin-error,
+.admin-sign-in [role="alert"],
+.admin-field [role="alert"] {
+  background: #ffc9b8;
+}
+
+.admin-saved {
+  background: var(--green);
+}
+
+.admin-sign-in [role="alert"],
+.admin-field [role="alert"] {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 2px solid #000;
+  font-weight: 700;
+}
+
+@media (max-width: 500px) {
+  .admin-sheet,
+  .admin-sign-in form,
+  .admin-sign-in > details {
+    padding: 18px 16px;
+  }
+
+  .admin-bar .secondary-button {
+    font-size: 0;
+    gap: 0;
+  }
+}

@@ -18,7 +18,8 @@ React, Vite, Framer Motion and plain CSS.
 - **Quick menu:** press Ctrl+K to jump anywhere (`src/components/QuickMenu.jsx`)
 - **Story pages:** how each project was built, made from one template and one data file each (`src/StoryPage.jsx`, `src/stories/`)
 - **Skills with proof:** pick a skill to see the projects that use it (`src/sections/Skills.jsx`)
-- **Resume page:** written in one file, and the browser saves it as a one-page PDF (`src/resume.js`, `src/ResumePage.jsx`)
+- **Resume page:** the browser saves it as a one-page PDF (`src/ResumePage.jsx`)
+- **Admin page:** I edit the content at `/admin/`. It has no server: it saves by committing to this repo with my own GitHub key, so GitHub decides who can change anything (`src/admin/`)
 - **Daily stats:** a GitHub Action refreshes the LeetCode and GitHub numbers (`.github/workflows/stats.yml`)
 - **Dark and light mode**, and less movement for people who ask for it
 
@@ -49,6 +50,8 @@ Then open http://localhost:5173.
 | `src/sections/` | The parts of the home page |
 | `src/components/` | Pieces used in more than one place |
 | `src/stories/` | The text of each project story |
+| `src/content/` | The text shown on the site, edited at `/admin/` |
+| `src/admin/` | The admin page |
 | `src/data/` | Saved LeetCode and GitHub numbers |
 | `src/brutalism.css` | The theme |
 | `public/` | Images, videos, fonts and icons |

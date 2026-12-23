@@ -1,0 +1,141 @@
+[
+  {
+    "category": "Languages",
+    "items": [
+      {
+        "name": "Python",
+        "usedIn": [
+          "Fog Mode",
+          "SENTINEL AI"
+        ]
+      },
+      {
+        "name": "JavaScript",
+        "usedIn": [
+          "Pāṭhaka",
+          "Neutron Stars & Cosmic Collisions",
+          "WWE Universe"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "usedIn": [
+          "Fog Mode",
+          "Sentry",
+          "BriefReady"
+        ]
+      },
+      {
+        "name": "SQL",
+        "usedIn": [
+          "Sentry",
+          "BriefReady"
+        ]
+      },
+      {
+        "name": "C",
+        "usedIn": []
+      }
+    ]
+  },
+  {
+    "category": "Frontend",
+    "items": [
+      {
+        "name": "React",
+        "usedIn": [
+          "Fog Mode",
+          "Sentry",
+          "BriefReady"
+        ]
+      },
+      {
+        "name": "Vite",
+        "usedIn": [
+          "Fog Mode",
+          "Sentry",
+          "BriefReady"
+        ]
+      },
+      {
+        "name": "Tailwind CSS",
+        "usedIn": [
+          "Fog Mode",
+          "Sentry",
+          "BriefReady"
+        ]
+      },
+      {
+        "name": "Framer Motion",
+        "usedIn": [
+          "Fog Mode"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Backend & Data",
+    "items": [
+      {
+        "name": "AWS",
+        "usedIn": [
+          "Fog Mode"
+        ]
+      },
+      {
+        "name": "FastAPI",
+        "usedIn": [
+          "SENTINEL AI"
+        ]
+      },
+      {
+        "name": "Node.js",
+        "usedIn": [
+          "Pāṭhaka"
+        ]
+      },
+      {
+        "name": "Supabase",
+        "usedIn": [
+          "Sentry",
+          "BriefReady"
+        ]
+      },
+      {
+        "name": "NetworkX",
+        "usedIn": [
+          "SENTINEL AI"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Security & AI",
+    "items": [
+      {
+        "name": "Cybersecurity",
+        "usedIn": [
+          "Sentry"
+        ]
+      },
+      {
+        "name": "Machine Learning",
+        "usedIn": [
+          "SENTINEL AI"
+        ]
+      },
+      {
+        "name": "LLM apps",
+        "usedIn": [
+          "Sentry",
+          "BriefReady",
+          "Pāṭhaka"
+        ]
+      },
+      {
+        "name": "Cryptography",
+        "usedIn": []
+      }
+    ]
+  }
+]

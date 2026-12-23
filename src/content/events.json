@@ -1,0 +1,67 @@
+[
+  {
+    "title": "Winter Hacks, Bharat Builds Tour",
+    "org": "WeMakeDevs × AWS Builder Center",
+    "date": "17–20 Dec 2026",
+    "detail": "Online hackathon (Event 03 of the Bharat Builds Tour). Built a project on AWS around the winter and festive season theme.",
+    "tags": [
+      "Hackathon",
+      "AWS",
+      "Participant"
+    ],
+    "image": "winter-hacks.jpg",
+    "preview": "winter-hacks.webp"
+  },
+  {
+    "title": "Adobe University Hackathon",
+    "org": "Adobe, via Unstop",
+    "date": "9 Aug 2026",
+    "detail": "Took part in the Adobe University Hackathon, representing Amrita Vishwa Vidyapeetham, Chennai.",
+    "tags": [
+      "Hackathon",
+      "Adobe",
+      "Participant"
+    ],
+    "image": "adobe-hackathon.jpg",
+    "preview": "adobe-hackathon.webp"
+  },
+  {
+    "title": "System Siege (24-hour hackathon)",
+    "org": "GeeksforGeeks Campus Body, Amrita Chennai",
+    "date": "16–17 Jul 2026",
+    "detail": "Competed non-stop for 24 hours as Team FBI Cortex.",
+    "tags": [
+      "Hackathon",
+      "24 hours",
+      "Participant"
+    ],
+    "image": "system-siege.jpg",
+    "preview": "system-siege.webp"
+  },
+  {
+    "title": "Tantrotsav, Flash 2.0",
+    "org": "Amrita Vishwa Vidyapeetham, Chennai",
+    "date": "18–19 Feb 2026",
+    "detail": "Participated in the Flash 2.0 event of Tantrotsav, a national-level tech fest (4th edition).",
+    "tags": [
+      "Tech fest",
+      "National level",
+      "Participant"
+    ],
+    "image": "tantrotsav.jpg",
+    "preview": "tantrotsav.webp"
+  },
+  {
+    "title": "Hack-A-Ruckus 2.0, Random(Compile) 2.0",
+    "org": "Amrita Vishwa Vidyapeetham, Chennai",
+    "date": "Online prelims",
+    "detail": "Took part in the online prelims as Team The Trio.",
+    "tags": [
+      "Hackathon",
+      "Prelims",
+      "Participant"
+    ],
+    "image": "hack-a-ruckus.jpg",
+    "preview": "hack-a-ruckus.webp"
+  }
+]

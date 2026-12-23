@@ -1,10 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, FileText } from "lucide-react";
-
-// Put your photo in the public/ folder, then write its name here,
-// for example "/photo.jpg". A tall (portrait) photo fits best.
-// While this is "", the frame says "Person unavailable".
-const PHOTO = "";
+import profile from "../content/profile.json"; // edit it at /admin/
 
 function Hero() {
   return (
@@ -17,7 +13,7 @@ function Hero() {
       >
         <div className="availability">
           <span className="status-dot" />
-          LOOKING FOR AN INTERNSHIP
+          {profile.badge}
         </div>
 
         <p className="hero-intro">HELLO, I'M</p>
@@ -30,10 +26,7 @@ function Hero() {
           Building <span>what's next.</span>
         </h2>
 
-        <p className="hero-description">
-          2nd year B.Tech CSE student in Chennai. I build web apps, security
-          tools and AI projects.
-        </p>
+        <p className="hero-description">{profile.intro}</p>
 
         <div className="hero-actions">
           <a href="#projects" className="primary-button">
@@ -68,8 +61,8 @@ function Hero() {
         transition={{ duration: 1.2 }}
       >
         <div className="photo-frame">
-          {PHOTO ? (
-            <img src={PHOTO} alt="Dinakaran" />
+          {profile.photo ? (
+            <img src={`/photos/${profile.photo}`} alt="Dinakaran" />
           ) : (
             <p>Person unavailable</p>
           )}

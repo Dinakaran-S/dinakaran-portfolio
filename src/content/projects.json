@@ -1,0 +1,141 @@
+[
+  {
+    "title": "Fog Mode",
+    "featured": true,
+    "types": [
+      "Web"
+    ],
+    "description": "Protects your train connections. It checks every direct and one-change route, warns you when a connection is at risk and suggests which train to take instead. The online demo uses simulated trains.",
+    "tech": [
+      "React",
+      "TypeScript",
+      "Python",
+      "AWS"
+    ],
+    "image": "fog-mode.webp",
+    "video": "fog-mode.mp4",
+    "demo": "https://a4uvx1glb0.execute-api.ap-south-1.amazonaws.com/",
+    "code": "https://github.com/Dinakaran-S/fog-mode",
+    "story": "fog-mode"
+  },
+  {
+    "title": "Sentry",
+    "featured": true,
+    "types": [
+      "Web",
+      "AI",
+      "Security"
+    ],
+    "description": "Upload a zip of your code and Sentry finds security problems, quoting the exact line for each one. It also watches the health of your website.",
+    "tech": [
+      "React",
+      "Supabase",
+      "AI",
+      "Security"
+    ],
+    "image": "sentry.webp",
+    "video": "sentry.mp4",
+    "code": "https://github.com/Dinakaran-S/sentry-1.0",
+    "story": "sentry"
+  },
+  {
+    "title": "SENTINEL AI",
+    "featured": true,
+    "types": [
+      "AI"
+    ],
+    "description": "Industrial safety platform. Ten cooperating agents combine sensor, permit and maintenance data to spot dangerous situations before they become incidents.",
+    "tech": [
+      "Python",
+      "FastAPI",
+      "Machine Learning"
+    ],
+    "image": "sentinel-ai.webp",
+    "video": "sentinel-ai.mp4",
+    "code": "https://github.com/Dinakaran-S/safety-platform",
+    "story": "sentinel-ai"
+  },
+  {
+    "title": "BriefReady",
+    "types": [
+      "Web",
+      "AI"
+    ],
+    "description": "Turns a vague client message into a clear brief, and shows what is confirmed, unclear or missing. A two-person hackathon project. I worked on research and front end, and suggested its AI second opinion.",
+    "tech": [
+      "React",
+      "TypeScript",
+      "Supabase",
+      "Gemini"
+    ],
+    "image": "briefready.webp",
+    "demo": "https://brief-ready-livid-iota.vercel.app/",
+    "code": "https://github.com/Siddu3457/BriefReady",
+    "story": "briefready"
+  },
+  {
+    "title": "Pāṭhaka",
+    "types": [
+      "Web",
+      "AI"
+    ],
+    "description": "Read, hear and explore the Mahābhārata and Rāmāyaṇa, with narration, characters, a timeline and a quiz in four languages. Built by a team of four. I was the backend developer.",
+    "tech": [
+      "JavaScript",
+      "PWA",
+      "AI"
+    ],
+    "image": "pathaka.webp",
+    "demo": "https://dinakaran-s.github.io/pathaka/",
+    "run": true,
+    "code": "https://github.com/Dinakaran-S/pathaka",
+    "story": "pathaka"
+  },
+  {
+    "title": "Neutron Stars & Cosmic Collisions",
+    "types": [
+      "Web",
+      "Research"
+    ],
+    "description": "University physics project by a team, on how neutron stars form and merge, with an interactive gravitational wave simulation based on the GW170817 event, and a quiz.",
+    "tech": [
+      "JavaScript",
+      "Physics",
+      "Simulation"
+    ],
+    "image": "neutron-stars.webp",
+    "demo": "https://dinakaran-s.github.io/obsidian/",
+    "run": true,
+    "code": "https://github.com/Dinakaran-S/obsidian",
+    "story": "neutron-stars"
+  },
+  {
+    "title": "WWE Universe",
+    "types": [
+      "Web"
+    ],
+    "description": "Fan site for exploring WWE superstars, comparing them side by side, and browsing events and championships.",
+    "tech": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "image": "wwe-universe.webp",
+    "demo": "https://dinakaran-s.github.io/WWE/",
+    "run": true,
+    "code": "https://github.com/Dinakaran-S/WWE",
+    "story": "wwe-universe"
+  },
+  {
+    "title": "PQC Hospital Mitigation Planning",
+    "types": [
+      "Security",
+      "Research"
+    ],
+    "description": "Planning how hospitals can move to quantum-safe encryption before today's encryption can be broken.",
+    "tech": [
+      "Cryptography",
+      "Research"
+    ]
+  }
+]

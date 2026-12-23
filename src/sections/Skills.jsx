@@ -1,64 +1,24 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import projects from "../content/projects.json";
+import skillGroups from "../content/skills.json"; // edit both at /admin/
 
-// The story page of each project, in projects/
-const stories = {
-  "Fog Mode": "fog-mode",
-  Sentry: "sentry",
-  "SENTINEL AI": "sentinel-ai",
-  BriefReady: "briefready",
-  Pāṭhaka: "pathaka",
-  "Neutron Stars": "neutron-stars",
-  "WWE Universe": "wwe-universe",
-};
+// The projects that prove a skill. A project that was renamed or removed is skipped.
+function projectsFor(skill) {
+  return projects.filter((project) => skill.usedIn.includes(project.title));
+}
 
-// usedIn: the projects that prove the skill. Only list a project if the skill is
-// really in its code. Leave usedIn out and the skill shows as plain text.
-const skillGroups = [
-  {
-    category: "Languages",
-    items: [
-      { name: "Python", usedIn: ["Fog Mode", "SENTINEL AI"] },
-      { name: "JavaScript", usedIn: ["Pāṭhaka", "Neutron Stars", "WWE Universe"] },
-      { name: "TypeScript", usedIn: ["Fog Mode", "Sentry", "BriefReady"] },
-      { name: "SQL", usedIn: ["Sentry", "BriefReady"] },
-      { name: "C" },
-    ],
-  },
-  {
-    category: "Frontend",
-    items: [
-      { name: "React", usedIn: ["Fog Mode", "Sentry", "BriefReady"] },
-      { name: "Vite", usedIn: ["Fog Mode", "Sentry", "BriefReady"] },
-      { name: "Tailwind CSS", usedIn: ["Fog Mode", "Sentry", "BriefReady"] },
-      { name: "Framer Motion", usedIn: ["Fog Mode"] },
-    ],
-  },
-  {
-    category: "Backend & Data",
-    items: [
-      { name: "AWS", usedIn: ["Fog Mode"] },
-      { name: "FastAPI", usedIn: ["SENTINEL AI"] },
-      { name: "Node.js", usedIn: ["Pāṭhaka"] },
-      { name: "Supabase", usedIn: ["Sentry", "BriefReady"] },
-      { name: "NetworkX", usedIn: ["SENTINEL AI"] },
-    ],
-  },
-  {
-    category: "Security & AI",
-    items: [
-      { name: "Cybersecurity", usedIn: ["Sentry"] },
-      { name: "Machine Learning", usedIn: ["SENTINEL AI"] },
-      { name: "LLM apps", usedIn: ["Sentry", "BriefReady", "Pāṭhaka"] },
-      { name: "Cryptography" },
-    ],
-  },
-];
+// The best page to show for a project
+function linkFor(project) {
+  return project.story ? `/projects/${project.story}/` : project.demo || project.code;
+}
 
 function SkillGroup({ group, index }) {
-  // Each box starts with its first skill open, so people see what a click does
-  const [selected, setSelected] = useState(group.items[0]);
+  // Each box starts with its first proven skill open, so people see what a click does
+  const [selected, setSelected] = useState(() =>
+    group.items.find((item) => projectsFor(item).length > 0)
+  );
 
   return (
     <motion.div
@@ -72,7 +32,7 @@ function SkillGroup({ group, index }) {
 
       <div className="project-tech">
         {group.items.map((item) =>
-          item.usedIn ? (
+          projectsFor(item).length > 0 ? (
             <button
               key={item.name}
               onClick={() => setSelected(item)}
@@ -86,18 +46,24 @@ function SkillGroup({ group, index }) {
         )}
       </div>
 
-      <div className="skill-proof" aria-live="polite">
-        <p>{selected.name} is used in</p>
-        <ul>
-          {selected.usedIn.map((project) => (
-            <li key={project}>
-              <a href={`/projects/${stories[project]}/`}>
-                {project} <ArrowRight size={16} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {selected && (
+        <div className="skill-proof" aria-live="polite">
+          <p>{selected.name} is used in</p>
+          <ul>
+            {projectsFor(selected).map((project) => (
+              <li key={project.title}>
+                {linkFor(project) ? (
+                  <a href={linkFor(project)}>
+                    {project.title} <ArrowRight size={16} />
+                  </a>
+                ) : (
+                  <strong>{project.title}</strong>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </motion.div>
   );
 }

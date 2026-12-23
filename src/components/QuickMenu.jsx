@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Search, X } from "lucide-react";
+import projects from "../content/projects.json";
 
 // Everything you can jump to. "/#about" also works from the story pages.
 const places = [
@@ -11,13 +12,13 @@ const places = [
   { name: "Hackathons", kind: "Section", href: "/#achievements" },
   { name: "Contact", kind: "Section", href: "/#contact" },
   { name: "Resume", kind: "Page", href: "/resume/" },
-  { name: "Fog Mode", kind: "Project", href: "/projects/fog-mode/" },
-  { name: "Sentry", kind: "Project", href: "/projects/sentry/" },
-  { name: "SENTINEL AI", kind: "Project", href: "/projects/sentinel-ai/" },
-  { name: "BriefReady", kind: "Project", href: "/projects/briefready/" },
-  { name: "Pāṭhaka", kind: "Project", href: "/projects/pathaka/" },
-  { name: "Neutron Stars", kind: "Project", href: "/projects/neutron-stars/" },
-  { name: "WWE Universe", kind: "Project", href: "/projects/wwe-universe/" },
+  ...projects
+    .filter((project) => project.story)
+    .map(({ title, story }) => ({
+      name: title,
+      kind: "Project",
+      href: `/projects/${story}/`,
+    })),
   { name: "GitHub profile", kind: "Link", href: "https://github.com/Dinakaran-S" },
   { name: "LinkedIn", kind: "Link", href: "https://linkedin.com/in/dinakaran-s-14b95b388" },
 ];

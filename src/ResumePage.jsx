@@ -2,7 +2,7 @@ import { ArrowLeft, Download } from "lucide-react";
 import ThemeToggle from "./components/ThemeToggle";
 import QuickMenu from "./components/QuickMenu";
 import Footer from "./components/Footer";
-import resume from "./resume";
+import resume from "./content/resume.json"; // edit it at /admin/
 import { track } from "./track";
 
 // The browser's print window can save the page as a PDF
@@ -12,8 +12,6 @@ function savePdf() {
 }
 
 function ResumePage() {
-  const { education } = resume;
-
   return (
     <>
       <header className="navbar">
@@ -48,18 +46,35 @@ function ResumePage() {
 
           <h2>Education</h2>
           <div className="resume-row">
-            <h3>{education.degree}</h3>
-            {education.dates && <span>{education.dates}</span>}
+            <h3>{resume.degree}</h3>
+            {resume.dates && <span>{resume.dates}</span>}
           </div>
           <p>
-            {[education.college, education.cgpa].filter(Boolean).join(" · ")}
+            {[resume.college, resume.cgpa].filter(Boolean).join(" · ")}
           </p>
+
+          {resume.experience.length > 0 && <h2>Experience</h2>}
+          {resume.experience.map((job) => (
+            <section key={job.title}>
+              <div className="resume-row">
+                <h3>{job.title}</h3>
+                <span>{job.dates}</span>
+              </div>
+              <ul>
+                {job.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </section>
+          ))}
 
           <h2>Projects</h2>
           {resume.projects.map((project) => (
             <section key={project.title}>
               <div className="resume-row">
-                <h3><a href={project.link}>{project.title}</a></h3>
+                <h3>
+                  {project.link ? <a href={project.link}>{project.title}</a> : project.title}
+                </h3>
                 <span>{project.tech}</span>
               </div>
               <ul>

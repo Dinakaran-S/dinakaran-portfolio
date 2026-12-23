@@ -2,12 +2,39 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
+// Extra protection for the admin page: it may only run our own code and only talk
+// to GitHub. Added to the finished site, because `npm run dev` needs more freedom.
+const adminRules = {
+  name: 'admin-rules',
+  apply: 'build',
+  transformIndexHtml(html, { path }) {
+    if (path !== '/admin/index.html') return
+    const rules = [
+      "default-src 'none'",
+      "script-src 'self'",
+      "style-src 'self' 'unsafe-inline'",
+      "font-src 'self'",
+      "img-src 'self' blob: data:",
+      'connect-src https://api.github.com',
+      "base-uri 'none'",
+      "form-action 'none'",
+    ]
+    return [
+      {
+        tag: 'meta',
+        attrs: { 'http-equiv': 'Content-Security-Policy', content: rules.join('; ') },
+        injectTo: 'head-prepend',
+      },
+    ]
+  },
+}
+
 export default defineConfig({
   devtools: {
     // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
   },
-  plugins: [react()],
+  plugins: [react(), adminRules],
   build: {
     rolldownOptions: {
       // Every page of the site. A new project story needs a line here.
@@ -21,6 +48,7 @@ export default defineConfig({
         'projects/neutron-stars/index.html',
         'projects/wwe-universe/index.html',
         'resume/index.html',
+        'admin/index.html',
         '404.html',
       ],
     },

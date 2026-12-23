@@ -6,7 +6,7 @@ export function startTracking() {
 
   const script = document.createElement("script");
   script.async = true;
-  script.src = "https://gc.zgo.at/count.js";
+  script.src = "/count.js"; // our own copy, so no outside code runs on this site
   script.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`;
   document.head.append(script);
 }

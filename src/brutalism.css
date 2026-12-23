@@ -127,6 +127,10 @@ body {
   font-weight: 700;
 }
 
+.availability {
+  text-transform: uppercase;
+}
+
 .status-dot {
   border-radius: 0;
   background: #000;
