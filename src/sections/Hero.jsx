@@ -3,7 +3,7 @@ import { ArrowUpRight, Code2, Download, FileText, Sparkles } from "lucide-react"
 
 // Put your PDF in the public/ folder, then write its name here,
 // for example "/Dinakaran-Resume.pdf". The button then downloads it.
-// While this is "", the page says the resume is yet to be uploaded.
+// While this is "", the page says "Resume soon".
 const RESUME = "";
 
 function Hero() {
@@ -17,7 +17,7 @@ function Hero() {
       >
         <div className="availability">
           <span className="status-dot" />
-          OPEN TO LEARNING & COLLABORATION
+          OPEN TO COLLABORATION
         </div>
 
         <p className="hero-intro">HELLO, I'M</p>
@@ -27,30 +27,27 @@ function Hero() {
         </h1>
 
         <h2>
-          Building technology.
-          <br />
-          Exploring <span>what's next.</span>
+          Building <span>what's next.</span>
         </h2>
 
         <p className="hero-description">
-          2nd year B.Tech CSE student passionate about software
-          development, cybersecurity, and emerging technologies.
+          2nd year B.Tech CSE student in Chennai.
         </p>
 
         <div className="hero-actions">
           <a href="#projects" className="primary-button">
-            Explore my work <ArrowUpRight size={18} />
+            My work <ArrowUpRight size={18} />
           </a>
           <a href="#contact" className="secondary-button">
-            Get in touch
+            Contact
           </a>
           {RESUME ? (
             <a href={RESUME} download className="secondary-button resume-button">
-              <Download size={18} /> Download resume
+              <Download size={18} /> Resume
             </a>
           ) : (
             <span className="resume-pending">
-              <FileText size={18} /> Resume yet to be uploaded
+              <FileText size={18} /> Resume soon
             </span>
           )}
         </div>
@@ -66,7 +63,6 @@ function Hero() {
           >
             LinkedIn <ArrowUpRight size={14} />
           </a>
-          <span>CHENNAI, INDIA</span>
         </div>
       </motion.div>
 
@@ -84,7 +80,6 @@ function Hero() {
           <h3>Think.</h3>
           <h3>Build.</h3>
           <h3>Innovate.</h3>
-          <p>Driven by curiosity.</p>
           <Code2 size={25} />
         </div>
 

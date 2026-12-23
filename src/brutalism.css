@@ -1572,3 +1572,8 @@ html[data-theme="dark"] {
     transform: translateX(-50%);
   }
 }
+
+/* Space above the code icon on the hero card */
+.visual-card h3 + svg {
+  margin-top: 24px;
+}
