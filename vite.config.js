@@ -16,6 +16,7 @@ export default defineConfig({
         'projects/fog-mode/index.html',
         'projects/sentry/index.html',
         'projects/sentinel-ai/index.html',
+        'projects/briefready/index.html',
         'projects/pathaka/index.html',
         'projects/neutron-stars/index.html',
         'projects/wwe-universe/index.html',

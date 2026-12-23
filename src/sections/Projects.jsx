@@ -49,6 +49,17 @@ const projects = [
     story: "sentinel-ai",
   },
   {
+    title: "BriefReady",
+    types: ["Web", "AI"],
+    description:
+      "Turns a vague client message into a clear brief, and shows what is confirmed, unclear or missing. A two-person hackathon project. I worked on research and front end, and suggested its AI second opinion.",
+    tech: ["React", "TypeScript", "Supabase", "Gemini"],
+    image: "briefready.webp",
+    demo: "https://brief-ready-livid-iota.vercel.app/",
+    code: "https://github.com/Siddu3457/BriefReady",
+    story: "briefready",
+  },
+  {
     title: "Pāṭhaka",
     types: ["Web", "AI"],
     description:

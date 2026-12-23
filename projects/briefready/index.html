@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffe14d" />
+
+    <!-- Dark unless the visitor chose light. Runs before the page appears, so it doesn't flash -->
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") === "light" ? "light" : "dark";
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+
+    <title>BriefReady | Dinakaran S</title>
+    <meta name="description" content="How our team built BriefReady, which turns a vague client message into a clear project brief without guessing." />
+    <link rel="canonical" href="https://dinakaran.cv/projects/briefready/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+
+    <!-- Link previews -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://dinakaran.cv/projects/briefready/" />
+    <meta property="og:title" content="BriefReady | Dinakaran S" />
+    <meta property="og:description" content="How our team built BriefReady, which turns a vague client message into a clear project brief without guessing." />
+    <meta property="og:image" content="https://dinakaran.cv/projects/briefready.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Start loading the fonts early -->
+    <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+
+  <body>
+    <div id="root" data-story="briefready"></div>
+    <script type="module" src="/src/story-main.jsx"></script>
+  </body>
+</html>
