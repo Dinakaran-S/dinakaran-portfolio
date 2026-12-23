@@ -8,4 +8,15 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  build: {
+    rolldownOptions: {
+      // Every page of the site. A new project story needs a line here.
+      input: [
+        'index.html',
+        'projects/fog-mode/index.html',
+        'projects/sentry/index.html',
+        'projects/sentinel-ai/index.html',
+      ],
+    },
+  },
 })

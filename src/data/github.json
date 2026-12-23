@@ -1,0 +1,67 @@
+{
+  "username": "Dinakaran-S",
+  "updated": "2026-12-23",
+  "repos": [
+    {
+      "name": "dinakaran-portfolio",
+      "language": "JavaScript",
+      "pushed": "2026-12-23"
+    },
+    {
+      "name": "fog-mode",
+      "language": "Python",
+      "pushed": "2026-12-20"
+    },
+    {
+      "name": "pathaka",
+      "language": "HTML",
+      "pushed": "2026-12-19"
+    },
+    {
+      "name": "Loom",
+      "language": "JavaScript",
+      "pushed": "2026-08-03"
+    },
+    {
+      "name": "sentry-1.0",
+      "language": "TypeScript",
+      "pushed": "2026-07-25"
+    },
+    {
+      "name": "safety-platform",
+      "language": "Python",
+      "pushed": "2026-07-21"
+    },
+    {
+      "name": "cgpa-calculator",
+      "language": "JavaScript",
+      "pushed": "2026-05-31"
+    },
+    {
+      "name": "obsidian",
+      "language": "HTML",
+      "pushed": "2026-04-12"
+    },
+    {
+      "name": "WWE",
+      "language": "HTML",
+      "pushed": "2026-04-12"
+    }
+  ],
+  "days": {
+    "2026-07-16": 10,
+    "2026-07-17": 3,
+    "2026-07-21": 1,
+    "2026-07-25": 3,
+    "2026-07-28": 2,
+    "2026-07-29": 4,
+    "2026-07-30": 4,
+    "2026-08-03": 1,
+    "2026-12-15": 3,
+    "2026-12-18": 14,
+    "2026-12-19": 9,
+    "2026-12-20": 2,
+    "2026-12-22": 1,
+    "2026-12-23": 11
+  }
+}

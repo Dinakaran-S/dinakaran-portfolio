@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "leetcode": "node scripts/leetcode.mjs"
+    "stats": "node scripts/leetcode.mjs && node scripts/github.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import CountUp from "../components/CountUp";
-import stats from "../data/leetcode.json"; // refresh it with: npm run leetcode
+import stats from "../data/leetcode.json"; // refresh it with: npm run stats
 
 const COLORS = { Easy: "var(--green)", Medium: "var(--yellow)", Hard: "var(--accent)" };
 

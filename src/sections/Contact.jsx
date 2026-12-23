@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Mail } from "lucide-react";
+import ContactForm from "../components/ContactForm";
 
 const EMAIL = "dinakaran2417@gmail.com"; 
 
@@ -12,12 +13,14 @@ function Contact() {
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.8 }}
       >
-        <p className="section-label">07 / CONTACT</p>
+        <p className="section-label">08 / CONTACT</p>
         <h2 className="section-title">Let's create something meaningful.</h2>
 
         <p className="contact-text">
           Have an idea, a project or a research question? My inbox is open.
         </p>
+
+        <ContactForm email={EMAIL} />
 
         <div className="contact-actions">
           <a href={`mailto:${EMAIL}`} className="primary-button">

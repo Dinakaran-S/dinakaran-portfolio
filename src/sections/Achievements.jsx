@@ -54,7 +54,7 @@ const achievements = [
 function Achievements() {
   return (
     <section className="achievements" id="achievements">
-      <p className="section-label">06 / ACHIEVEMENTS</p>
+      <p className="section-label">07 / ACHIEVEMENTS</p>
       <h2 className="section-title">Milestones along the way.</h2>
 
       {/* The project-* classes are shared with the Projects section,

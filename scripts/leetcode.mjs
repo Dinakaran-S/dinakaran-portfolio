@@ -1,6 +1,7 @@
 // Gets your latest public LeetCode stats and saves them for the website.
-// Run it with: npm run leetcode
-import { readFile, writeFile } from "node:fs/promises";
+// Run it with: npm run stats
+import { readFile } from "node:fs/promises";
+import { saveIfChanged } from "./save.mjs";
 
 const FILE = new URL("../src/data/leetcode.json", import.meta.url);
 const { username } = JSON.parse(await readFile(FILE, "utf8"));
@@ -57,5 +58,5 @@ const stats = {
     .slice(0, 6),
 };
 
-await writeFile(FILE, JSON.stringify(stats, null, 2) + "\n");
-console.log("Saved to src/data/leetcode.json:", stats.solved);
+const saved = await saveIfChanged(FILE, stats);
+console.log(saved ? "LeetCode: saved new numbers." : "LeetCode: nothing changed.");

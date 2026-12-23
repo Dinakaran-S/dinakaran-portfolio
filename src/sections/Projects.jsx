@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import ProjectRunner from "../components/ProjectRunner";
+import { track } from "../track";
 
 // image: a file in public/projects/ (leave it out if there is no screenshot)
 // demo:  the live site (leave it out if there is none)
 // run:   true if the demo can run inside this page. Some sites block this.
 // code:  the GitHub repo (leave it out if the repo is private)
+// story: the name of its page in projects/ (leave it out if there is none)
 // types: which filter buttons show this project
 const projects = [
   {
@@ -18,6 +20,7 @@ const projects = [
     image: "fog-mode.jpg",
     demo: "https://a4uvx1glb0.execute-api.ap-south-1.amazonaws.com/",
     code: "https://github.com/Dinakaran-S/fog-mode",
+    story: "fog-mode",
   },
   {
     title: "Sentry",
@@ -29,6 +32,7 @@ const projects = [
     demo: "https://sentry-1-0.vercel.app/",
     run: true,
     code: "https://github.com/Dinakaran-S/sentry-1.0",
+    story: "sentry",
   },
   {
     title: "Pāṭhaka",
@@ -71,6 +75,7 @@ const projects = [
     tech: ["Python", "FastAPI", "Machine Learning"],
     image: "sentinel-ai.jpg",
     code: "https://github.com/Dinakaran-S/safety-platform",
+    story: "sentinel-ai",
   },
   {
     title: "PQC Hospital Mitigation Planning",
@@ -142,7 +147,10 @@ function Projects() {
               {project.run && (
                 <button
                   className="project-run"
-                  onClick={() => setRunning(project)}
+                  onClick={() => {
+                    setRunning(project);
+                    track("run", project.title);
+                  }}
                   aria-label={`Run ${project.title} here`}
                 >
                   Run here <Play size={16} />
@@ -154,6 +162,7 @@ function Projects() {
                   href={project.demo}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => track("demo", project.title)}
                   aria-label={`Live demo of ${project.title}`}
                 >
                   Live demo <ArrowUpRight size={16} />
@@ -164,9 +173,18 @@ function Projects() {
                   href={project.code}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => track("code", project.title)}
                   aria-label={`Code for ${project.title}`}
                 >
                   Code <ArrowUpRight size={16} />
+                </a>
+              )}
+              {project.story && (
+                <a
+                  href={`/projects/${project.story}/`}
+                  aria-label={`Read the story of ${project.title}`}
+                >
+                  Story <ArrowRight size={16} />
                 </a>
               )}
             </div>
