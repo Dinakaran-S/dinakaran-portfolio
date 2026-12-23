@@ -401,6 +401,14 @@ body {
   height: 100%;
   pointer-events: none;
 }
+
+/* The grid paper lines are only for phones, which don't show the cubes */
+@media (min-width: 801px) {
+  html:root body:has(.bg-canvas) {
+    background-image: none;
+  }
+}
+
 /* ---------- Project cards: screenshot and links ---------- */
 .project-card h3 {
   font-family: "Space Grotesk", sans-serif;
