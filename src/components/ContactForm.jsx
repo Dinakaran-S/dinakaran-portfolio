@@ -26,7 +26,8 @@ function ContactForm({ email }) {
         body: JSON.stringify({
           ...data,
           access_key: FORM_KEY,
-          subject: `Portfolio message from ${data.name}`,
+          from_name: "Dina Portfolio", // the sender name you see in your inbox
+          subject: `New message from ${data.name}`,
         }),
       });
       const result = await response.json();
