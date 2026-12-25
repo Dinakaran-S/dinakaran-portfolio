@@ -24,6 +24,30 @@ const vite = await createServer({
   server: { middlewareMode: true, hmr: false, ws: false, watch: null },
 });
 
+// Tells Google which photo is you. The file name changes when you pick a new
+// photo at /admin/, so it is read from the profile here.
+async function addPhoto(file) {
+  const profile = JSON.parse(
+    await readFile(new URL("../src/content/profile.json", import.meta.url), "utf8")
+  );
+  if (!profile.photo) return;
+
+  const path = new URL(file, DIST);
+  const html = await readFile(path, "utf8");
+  const filled = html.replace(
+    /(<script type="application\/ld\+json">)(.*?)(<\/script>)/s,
+    (_, start, facts, end) => {
+      const data = JSON.parse(facts);
+      const page = data["@graph"].find((item) => item["@type"] === "ProfilePage");
+      const photo = `${page.url}photos/${encodeURIComponent(profile.photo)}`;
+      page.primaryImageOfPage = { "@type": "ImageObject", url: photo };
+      page.mainEntity.image = photo;
+      return start + JSON.stringify(data).replaceAll("<", "\\u003c") + end;
+    }
+  );
+  await writeFile(path, filled);
+}
+
 async function fill(file, component, props) {
   const { default: Page } = await vite.ssrLoadModule(component);
   const path = new URL(file, DIST);
@@ -39,6 +63,7 @@ async function fill(file, component, props) {
 
 try {
   await fill("index.html", "/src/App.jsx");
+  await addPhoto("index.html");
   await fill("resume/index.html", "/src/ResumePage.jsx");
 
   const stories = await readdir(new URL("projects/", DIST), { withFileTypes: true });
