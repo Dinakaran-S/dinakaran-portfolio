@@ -20,6 +20,7 @@ React, Vite, Framer Motion and plain CSS.
 - **Skills with proof:** pick a skill to see the projects that use it (`src/sections/Skills.jsx`)
 - **Resume page:** the browser saves it as a one-page PDF (`src/ResumePage.jsx`)
 - **Admin page:** I edit the content at `/admin/`. It has no server: it saves by committing to this repo with my own GitHub key, so GitHub decides who can change anything (`src/admin/`)
+- **Readable without JavaScript:** the build writes every page's text into its HTML, for search engines (`scripts/prerender.mjs`)
 - **Daily stats:** a GitHub Action refreshes the LeetCode and GitHub numbers (`.github/workflows/stats.yml`)
 - **Dark and light mode**, and less movement for people who ask for it
 
@@ -53,5 +54,6 @@ Then open http://localhost:5173.
 | `src/content/` | The text shown on the site, edited at `/admin/` |
 | `src/admin/` | The admin page |
 | `src/data/` | Saved LeetCode and GitHub numbers |
+| `scripts/` | Refreshes the numbers and finishes the build |
 | `src/brutalism.css` | The theme |
 | `public/` | Images, videos, fonts and icons |

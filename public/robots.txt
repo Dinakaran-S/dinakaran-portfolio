@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dinakaran.cv/sitemap.xml
+Sitemap: https://www.dinakaran.cv/sitemap.xml

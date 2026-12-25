@@ -62,7 +62,7 @@ function Hero() {
       >
         <div className="photo-frame">
           {profile.photo ? (
-            <img src={`/photos/${profile.photo}`} alt="Dinakaran" />
+            <img src={`/photos/${profile.photo}`} alt="Dinakaran S" />
           ) : (
             <p>Person unavailable</p>
           )}

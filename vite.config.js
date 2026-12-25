@@ -1,7 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
 // Extra protection for the admin page: it may only run our own code and only talk
 // to GitHub. Added to the finished site, because `npm run dev` needs more freedom.
 const adminRules = {
@@ -29,6 +28,7 @@ const adminRules = {
   },
 }
 
+// https://vite.dev/config/
 export default defineConfig({
   devtools: {
     // Remove this `apply` property to enable devtools for build as well

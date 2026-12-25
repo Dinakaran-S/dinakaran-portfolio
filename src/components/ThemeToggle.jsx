@@ -2,9 +2,10 @@ import { useState } from "react";
 import { Moon, Sun } from "lucide-react";
 
 function ThemeToggle() {
-  // index.html sets data-theme before the page appears, so start from that
+  // index.html sets data-theme before the page appears, so start from that.
+  // There is no document while scripts/prerender.mjs writes the pages.
   const [theme, setTheme] = useState(
-    () => document.documentElement.dataset.theme || "dark"
+    () => globalThis.document?.documentElement.dataset.theme || "dark"
   );
   const isDark = theme === "dark";
 
