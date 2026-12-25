@@ -61,13 +61,13 @@ function Hero() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.2 }}
       >
-        <PhotoFrame>
-          {profile.photo ? (
-            <img src={`/photos/${profile.photo}`} alt="Dinakaran S" />
-          ) : (
+        {profile.photo ? (
+          <PhotoFrame src={`/photos/${profile.photo}`} name="Dinakaran S" />
+        ) : (
+          <div className="photo-frame">
             <p>Person unavailable</p>
-          )}
-        </PhotoFrame>
+          </div>
+        )}
       </motion.div>
     </section>
   );

@@ -1424,7 +1424,6 @@ html[data-theme="dark"] {
 
 /* ---------- Photo in the hero ---------- */
 .photo-frame {
-  --photo-shadow: #000;
   display: grid;
   place-items: center;
   width: min(320px, 100%);
@@ -1434,7 +1433,7 @@ html[data-theme="dark"] {
   background: var(--blue);
   color: #000;
   border: 4px solid #000;
-  box-shadow: 10px 10px 0 var(--photo-shadow); /* PhotoFrame.jsx moves it */
+  box-shadow: 10px 10px 0 #000;
 }
 
 .photo-frame img {
@@ -1453,27 +1452,98 @@ html[data-theme="dark"] {
 }
 
 [data-theme="dark"] .photo-frame {
-  --photo-shadow: var(--text);
+  box-shadow: 10px 10px 0 var(--text);
 }
 
-/* Touch screens have no mouse to follow, so the photo floats */
-@media (hover: none) and (prefers-reduced-motion: no-preference) {
-  .photo-frame {
-    animation: photo-float 6s ease-in-out infinite;
+/* Comic print: the real photo is underneath, a dotted copy lies on top */
+.photo-reveal {
+  position: relative;
+  padding: 0;
+}
+
+.photo-reveal > img,
+.photo-print {
+  position: absolute;
+  inset: 0;
+}
+
+/* On phones the frame is short, so keep the top of the photo, where the face is */
+.photo-reveal img {
+  object-position: 50% 20%;
+}
+
+.photo-print {
+  isolation: isolate;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.6s ease-in-out;
+}
+
+/* A black and white copy with strong contrast, covered in a grid of soft dots */
+.photo-dots {
+  position: absolute;
+  inset: 0;
+  filter: contrast(1.6);
+}
+
+.photo-dots img {
+  filter: grayscale(1) contrast(1.35) brightness(0.85);
+}
+
+.photo-dots::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(circle closest-side, #000 40%, #fff 100%) 0 0 / 5px 5px;
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+  rotate: 45deg;
+}
+
+/* White paper becomes yellow paper */
+.photo-print::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--yellow);
+  mix-blend-mode: multiply;
+}
+
+.photo-reveal[aria-pressed="true"] .photo-print {
+  clip-path: inset(0 0 0 100%);
+}
+
+@media (hover: hover) {
+  .photo-reveal:hover .photo-print {
+    clip-path: inset(0 0 0 100%);
   }
 }
 
-@keyframes photo-float {
-  0%,
-  100% {
-    translate: 0 0;
-    rotate: -1deg;
+/* A small label, so people know the photo does something */
+.photo-hint::after {
+  content: "Tap me";
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  background: #fff;
+  color: #000;
+  border: 3px solid #000;
+  font: 800 13px "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) {
+  .photo-hint::after {
+    content: "Hover me";
   }
 
-  50% {
-    translate: 0 -10px;
-    rotate: 1.5deg;
+  .photo-reveal:hover .photo-hint {
+    display: none;
   }
+}
+
+.photo-reveal[aria-pressed="true"] .photo-hint {
+  display: none;
 }
 
 .story-credit {
