@@ -1470,11 +1470,8 @@ html[data-theme="dark"] {
 .brutalist-card {
   position: relative;
   padding: 12px;
-  background: #000;
-  border: 4px solid #fff;
-  box-shadow: 12px 12px 0 #ff3e00;
-  cursor: crosshair;
-  transition: transform 0.1s steps(3), box-shadow 0.1s steps(3);
+  cursor: crosshair; /* no fill or border, so the site's background shows through */
+  transition: transform 0.1s steps(3);
 }
 
 .brutalist-card.waiting {
@@ -1489,11 +1486,11 @@ html[data-theme="dark"] {
 @media (hover: hover) {
   .brutalist-card:hover {
     transform: translate(-6px, -6px);
-    box-shadow: 18px 18px 0 #00ff66;
   }
 
+  /* A flat shadow in your shape */
   .brutalist-card:hover .brutalist-img {
-    filter: grayscale(0);
+    filter: grayscale(0) drop-shadow(12px 0 0 #ff3e00);
   }
 }
 
@@ -1534,6 +1531,8 @@ html[data-theme="dark"] {
   height: auto;
   filter: grayscale(10%);
   transition: filter 0.2s ease;
+  /* Fade out the bottom, so the picture doesn't end in a hard line */
+  mask-image: linear-gradient(#000 82%, transparent);
 }
 
 .corner-bracket,
@@ -1549,6 +1548,10 @@ html[data-theme="dark"] {
   font-size: 24px;
   font-weight: 900;
   line-height: 1;
+}
+
+[data-theme="light"] .corner-bracket {
+  color: #000;
 }
 
 .top-left-bracket { top: 4px; left: 6px; }
