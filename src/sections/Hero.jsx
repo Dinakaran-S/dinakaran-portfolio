@@ -55,12 +55,7 @@ function Hero() {
         </div>
       </motion.div>
 
-      <motion.div
-        className="hero-visual"
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 1.2 }}
-      >
+      <div className="hero-visual">
         {profile.photo ? (
           <PhotoFrame src={`/photos/${profile.photo}`} name="Dinakaran S" />
         ) : (
@@ -68,7 +63,7 @@ function Hero() {
             <p>Person unavailable</p>
           </div>
         )}
-      </motion.div>
+      </div>
     </section>
   );
 }

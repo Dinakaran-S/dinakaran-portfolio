@@ -13,7 +13,7 @@ React, Vite, Framer Motion and plain CSS.
 ## Things worth a look
 
 - **Animated background:** isometric cubes drawn on a plain canvas, without a 3D library (`src/components/Background.jsx`)
-- **Breaking glass photo:** a pane cracks and falls away to show the photo, made with CSS and no extra library (`src/components/PhotoFrame.jsx`)
+- **Photo card:** a brutalist frame with technical labels that slams into place (`src/components/PhotoFrame.jsx`)
 - **Projects that run inside the page:** "Run here" opens the live app in a pop-up (`src/components/ProjectRunner.jsx`)
 - **Demo videos:** recorded from the real apps, played only while on screen (`src/components/DemoVideo.jsx`)
 - **Quick menu:** press Ctrl+K to jump anywhere (`src/components/QuickMenu.jsx`)

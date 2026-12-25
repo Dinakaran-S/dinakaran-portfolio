@@ -1455,90 +1455,123 @@ html[data-theme="dark"] {
   box-shadow: 10px 10px 0 var(--text);
 }
 
-/* The photo behind breaking glass (the pieces are made in PhotoFrame.jsx) */
-.glass-frame {
+/* ---------- Photo card (PhotoFrame.jsx) ---------- */
+.hero-visual:has(.brutalist-card) {
+  height: auto;
+  transform: none;
+}
+
+.brutalist-container {
+  width: min(300px, 100%);
+  margin: 20px auto;
+  perspective: 1000px;
+}
+
+.brutalist-card {
   position: relative;
-  padding: 0;
+  padding: 12px;
   background: #000;
+  border: 4px solid #fff;
+  box-shadow: 12px 12px 0 #ff3e00;
+  cursor: crosshair;
+  transition: transform 0.1s steps(3), box-shadow 0.1s steps(3);
 }
 
-/* On phones the frame is short, so keep the top of the photo, where the face is */
-.glass-frame img {
-  position: absolute;
-  inset: 0;
-  object-position: 50% 20%;
-}
-
-.glass,
-.shard,
-.cracks {
-  position: absolute;
-  inset: 0;
-}
-
-.shard {
-  background: linear-gradient(125deg, #e8f6ff 0%, #86b4d6 30%, #f6fcff 45%,
-    #6f9cc0 60%, #b9dcf2 100%);
-}
-
-.cracks {
-  width: 100%;
-  height: 100%;
-  fill: none;
-}
-
-.cracks polyline {
-  stroke: #fff;
-  stroke-width: 2px;
-  vector-effect: non-scaling-stroke;
+.brutalist-card.waiting {
   opacity: 0;
 }
 
-/* 1. cracks appear  2. the pieces change shade  3. they fall away */
-.breaking .cracks polyline {
-  animation: crack 0.55s ease-out 0.5s;
+/* "backwards", not "forwards": the hover can still move the card afterwards */
+.brutalist-card.slam {
+  animation: brutalist-slam 0.45s steps(5) backwards;
 }
 
-.breaking .shard {
-  animation:
-    facet 0.1s linear 0.65s forwards,
-    fall 0.9s cubic-bezier(0.45, 0, 0.9, 0.6) calc(1s + var(--wait)) forwards;
+@media (hover: hover) {
+  .brutalist-card:hover {
+    transform: translate(-6px, -6px);
+    box-shadow: 18px 18px 0 #00ff66;
+  }
+
+  .brutalist-card:hover .brutalist-img {
+    filter: grayscale(0);
+  }
 }
 
-@keyframes crack {
+@keyframes brutalist-slam {
   0% {
-    opacity: 1;
-    clip-path: circle(0 at 52% 36%);
-  }
-
-  40%,
-  100% {
-    opacity: 1;
-    clip-path: circle(150% at 52% 36%);
-  }
-}
-
-@keyframes facet {
-  to {
-    filter: brightness(var(--light));
-  }
-}
-
-@keyframes fall {
-  to {
-    translate: var(--x) var(--y);
-    rotate: var(--turn);
+    transform: translateY(-80px) scale(1.1);
+    filter: invert(1) contrast(300%);
     opacity: 0;
-    visibility: hidden;
+  }
+
+  25% {
+    transform: translateY(-40px) scale(1.05);
+    filter: grayscale(1) contrast(200%);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: translateY(-15px) scale(0.98);
+    filter: invert(0.5) contrast(150%);
+    opacity: 0.9;
+  }
+
+  75% {
+    transform: translateY(6px);
+    filter: contrast(120%);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+    filter: none;
+    opacity: 1;
   }
 }
 
-/* People who ask for less movement see the photo straight away */
-@media (prefers-reduced-motion: reduce) {
-  .glass {
-    display: none;
-  }
+.brutalist-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(10%);
+  transition: filter 0.2s ease;
 }
+
+.corner-bracket,
+.meta-tag {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.corner-bracket {
+  color: #00ff66;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.top-left-bracket { top: 4px; left: 6px; }
+.top-right-bracket { top: 4px; right: 6px; }
+.bottom-left-bracket { bottom: 4px; left: 6px; }
+.bottom-right-bracket { bottom: 4px; right: 6px; }
+
+.meta-tag {
+  padding: 2px 6px;
+  background: #000;
+  color: #888;
+  border: 1px solid #333;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.meta-tag.top-left { top: -14px; left: 8px; }
+.meta-tag.top-right { top: -14px; right: 8px; }
+.meta-tag.bottom-left { bottom: -14px; left: 8px; }
+.meta-tag.bottom-right { bottom: -14px; right: 8px; }
 
 .story-credit {
   margin: -10px 0 24px;

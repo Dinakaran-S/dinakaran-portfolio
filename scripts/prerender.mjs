@@ -11,7 +11,7 @@ const DIST = new URL("../dist/", import.meta.url);
 
 // The text is invisible until JavaScript fades it in. Show it if there is no JavaScript.
 const noScript =
-  '<noscript><style>#root [style*="opacity:0"]{opacity:1!important;transform:none!important}.glass{display:none}</style></noscript>';
+  '<noscript><style>#root [style*="opacity:0"]{opacity:1!important;transform:none!important}.brutalist-card{opacity:1!important}</style></noscript>';
 
 // Vite can load our .jsx files here, the same way it does in the browser
 const vite = await createServer({
