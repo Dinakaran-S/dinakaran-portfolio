@@ -1424,6 +1424,7 @@ html[data-theme="dark"] {
 
 /* ---------- Photo in the hero ---------- */
 .photo-frame {
+  --photo-shadow: #000;
   display: grid;
   place-items: center;
   width: min(320px, 100%);
@@ -1433,7 +1434,7 @@ html[data-theme="dark"] {
   background: var(--blue);
   color: #000;
   border: 4px solid #000;
-  box-shadow: 10px 10px 0 #000;
+  box-shadow: 10px 10px 0 var(--photo-shadow); /* PhotoFrame.jsx moves it */
 }
 
 .photo-frame img {
@@ -1452,7 +1453,27 @@ html[data-theme="dark"] {
 }
 
 [data-theme="dark"] .photo-frame {
-  box-shadow: 10px 10px 0 var(--text);
+  --photo-shadow: var(--text);
+}
+
+/* Touch screens have no mouse to follow, so the photo floats */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .photo-frame {
+    animation: photo-float 6s ease-in-out infinite;
+  }
+}
+
+@keyframes photo-float {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: -1deg;
+  }
+
+  50% {
+    translate: 0 -10px;
+    rotate: 1.5deg;
+  }
 }
 
 .story-credit {

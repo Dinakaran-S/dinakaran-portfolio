@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, FileText } from "lucide-react";
+import PhotoFrame from "../components/PhotoFrame";
 import profile from "../content/profile.json"; // edit it at /admin/
 
 function Hero() {
@@ -60,13 +61,13 @@ function Hero() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.2 }}
       >
-        <div className="photo-frame">
+        <PhotoFrame>
           {profile.photo ? (
             <img src={`/photos/${profile.photo}`} alt="Dinakaran S" />
           ) : (
             <p>Person unavailable</p>
           )}
-        </div>
+        </PhotoFrame>
       </motion.div>
     </section>
   );

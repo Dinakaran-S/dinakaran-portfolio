@@ -13,6 +13,7 @@ React, Vite, Framer Motion and plain CSS.
 ## Things worth a look
 
 - **Animated background:** isometric cubes drawn on a plain canvas, without a 3D library (`src/components/Background.jsx`)
+- **Photo that faces your mouse:** tilts in 3D while its shadow slides the other way (`src/components/PhotoFrame.jsx`)
 - **Projects that run inside the page:** "Run here" opens the live app in a pop-up (`src/components/ProjectRunner.jsx`)
 - **Demo videos:** recorded from the real apps, played only while on screen (`src/components/DemoVideo.jsx`)
 - **Quick menu:** press Ctrl+K to jump anywhere (`src/components/QuickMenu.jsx`)
