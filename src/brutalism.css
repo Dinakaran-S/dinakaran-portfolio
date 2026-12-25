@@ -1455,95 +1455,89 @@ html[data-theme="dark"] {
   box-shadow: 10px 10px 0 var(--text);
 }
 
-/* Comic print: the real photo is underneath, a dotted copy lies on top */
-.photo-reveal {
+/* The photo behind breaking glass (the pieces are made in PhotoFrame.jsx) */
+.glass-frame {
   position: relative;
   padding: 0;
-}
-
-.photo-reveal > img,
-.photo-print {
-  position: absolute;
-  inset: 0;
+  background: #000;
 }
 
 /* On phones the frame is short, so keep the top of the photo, where the face is */
-.photo-reveal img {
+.glass-frame img {
+  position: absolute;
+  inset: 0;
   object-position: 50% 20%;
 }
 
-.photo-print {
-  isolation: isolate;
-  clip-path: inset(0 0 0 0);
-  transition: clip-path 0.6s ease-in-out;
-}
-
-/* A black and white copy with strong contrast, covered in a grid of soft dots */
-.photo-dots {
+.glass,
+.shard,
+.cracks {
   position: absolute;
   inset: 0;
-  filter: contrast(1.6);
 }
 
-.photo-dots img {
-  filter: grayscale(1) contrast(1.35) brightness(0.85);
+.shard {
+  background: linear-gradient(125deg, #e8f6ff 0%, #86b4d6 30%, #f6fcff 45%,
+    #6f9cc0 60%, #b9dcf2 100%);
 }
 
-.photo-dots::after {
-  content: "";
-  position: absolute;
-  inset: -50%;
-  background: radial-gradient(circle closest-side, #000 40%, #fff 100%) 0 0 / 5px 5px;
-  mix-blend-mode: soft-light;
-  opacity: 0.55;
-  rotate: 45deg;
+.cracks {
+  width: 100%;
+  height: 100%;
+  fill: none;
 }
 
-/* White paper becomes yellow paper */
-.photo-print::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--yellow);
-  mix-blend-mode: multiply;
+.cracks polyline {
+  stroke: #fff;
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
 }
 
-.photo-reveal[aria-pressed="true"] .photo-print {
-  clip-path: inset(0 0 0 100%);
+/* 1. cracks appear  2. the pieces change shade  3. they fall away */
+.breaking .cracks polyline {
+  animation: crack 0.55s ease-out 0.5s;
 }
 
-@media (hover: hover) {
-  .photo-reveal:hover .photo-print {
-    clip-path: inset(0 0 0 100%);
+.breaking .shard {
+  animation:
+    facet 0.1s linear 0.65s forwards,
+    fall 0.9s cubic-bezier(0.45, 0, 0.9, 0.6) calc(1s + var(--wait)) forwards;
+}
+
+@keyframes crack {
+  0% {
+    opacity: 1;
+    clip-path: circle(0 at 52% 36%);
+  }
+
+  40%,
+  100% {
+    opacity: 1;
+    clip-path: circle(150% at 52% 36%);
   }
 }
 
-/* A small label, so people know the photo does something */
-.photo-hint::after {
-  content: "Tap me";
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 5px 10px;
-  background: #fff;
-  color: #000;
-  border: 3px solid #000;
-  font: 800 13px "Space Grotesk", sans-serif;
-  text-transform: uppercase;
+@keyframes facet {
+  to {
+    filter: brightness(var(--light));
+  }
 }
 
-@media (hover: hover) {
-  .photo-hint::after {
-    content: "Hover me";
+@keyframes fall {
+  to {
+    translate: var(--x) var(--y);
+    rotate: var(--turn);
+    opacity: 0;
+    visibility: hidden;
   }
+}
 
-  .photo-reveal:hover .photo-hint {
+/* People who ask for less movement see the photo straight away */
+@media (prefers-reduced-motion: reduce) {
+  .glass {
     display: none;
   }
-}
-
-.photo-reveal[aria-pressed="true"] .photo-hint {
-  display: none;
 }
 
 .story-credit {
