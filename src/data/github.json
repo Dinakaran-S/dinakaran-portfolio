@@ -1,6 +1,6 @@
 {
   "username": "Dinakaran-S",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "repos": [
     {
       "name": "dinakaran-portfolio",
@@ -8,14 +8,14 @@
       "pushed": "2026-12-26"
     },
     {
-      "name": "sountharajan-portfolio",
-      "language": "HTML",
+      "name": "Dinakaran-S",
+      "language": "Other",
       "pushed": "2026-12-26"
     },
     {
-      "name": "Dinakaran-S",
-      "language": "Other",
-      "pushed": "2026-12-25"
+      "name": "sountharajan-portfolio",
+      "language": "HTML",
+      "pushed": "2026-12-26"
     },
     {
       "name": "safety-platform",
@@ -75,6 +75,6 @@
     "2026-12-23": 12,
     "2026-12-24": 27,
     "2026-12-25": 31,
-    "2026-12-26": 4
+    "2026-12-26": 5
   }
 }
