@@ -2033,6 +2033,10 @@ html[data-theme="dark"] {
   border: var(--line);
 }
 
+.demo-video button.sound {
+  right: 60px;
+}
+
 .demo-video button:hover {
   background: var(--yellow);
 }
