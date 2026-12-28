@@ -139,6 +139,9 @@
       "Optimization",
       "Research"
     ],
-    "code": "https://github.com/Dinakaran-S/pqc-hospital-mitigation-planning"
+    "code": "https://github.com/Dinakaran-S/pqc-hospital-mitigation-planning",
+    "image": "pqc-hospital.webp",
+    "demo": "https://dinakaran-s.github.io/pqc-hospital-mitigation-planning/explorer.html",
+    "story": "pqc-hospital"
   }
 ]

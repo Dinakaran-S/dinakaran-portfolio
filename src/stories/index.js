@@ -5,6 +5,7 @@ import briefready from "./briefready";
 import pathaka from "./pathaka";
 import neutronStars from "./neutron-stars";
 import wweUniverse from "./wwe-universe";
+import pqcHospital from "./pqc-hospital";
 
 // The names match the folders in projects/
 export default {
@@ -15,4 +16,5 @@ export default {
   pathaka,
   "neutron-stars": neutronStars,
   "wwe-universe": wweUniverse,
+  "pqc-hospital": pqcHospital,
 };
