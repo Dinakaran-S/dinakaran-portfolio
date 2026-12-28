@@ -132,10 +132,13 @@
       "Security",
       "Research"
     ],
-    "description": "Planning how hospitals can move to quantum-safe encryption before today's encryption can be broken.",
+    "description": "Research on how a hospital should spend a limited budget to become quantum-safe. For each encryption asset it picks one action: do nothing, add a compensating control, shorten data retention, hybrid post-quantum key exchange, full migration, or a shared gateway. On synthetic hospital inventories, planning with all actions leaves 52% of the do-nothing risk at a 25% budget, against 63% for the best migrate-only plan. That lead depends on assumed control effectiveness, so the results are conditional, not measured. Open Python package, benchmark and paper draft, with one command to reproduce everything.",
     "tech": [
+      "Python",
       "Cryptography",
+      "Optimization",
       "Research"
-    ]
+    ],
+    "code": "https://github.com/Dinakaran-S/pqc-hospital-mitigation-planning"
   }
 ]
