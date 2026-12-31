@@ -596,7 +596,18 @@ html[data-theme="dark"] {
   --muted: #fff6d6;
   --shadow: 6px 6px 0 #fff6d6;
   --shadow-small: 4px 4px 0 #fff6d6;
+
+  /* Yellow stays bright. The other colours are toned down so they
+     don't glare on the dark page. Black text still reads well on them. */
+  --violet: #8b80d6;
+  --blue: #5b9ec9;
+  --green: #5fb97b;
+  --accent: #e0583c;
 }
+
+[data-theme="dark"] .calendar-level-1 { background: #3f7a52; }
+[data-theme="dark"] .calendar-level-2 { background: var(--green); }
+[data-theme="dark"] .calendar-level-3 { background: #2f9a55; }
 
 [data-theme="dark"] body {
   background-image:
